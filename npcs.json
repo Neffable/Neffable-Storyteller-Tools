@@ -1,0 +1,277 @@
+{
+ "npcvault": 1,
+ "npcs": [
+  {
+   "id": "psh9ab1t",
+   "name": "Dez Mallory",
+   "kind": "mortal",
+   "status": "active",
+   "role": "Bouncer at the Velvet Room",
+   "group": "Velvet Room staff",
+   "tags": "example, door, bribable",
+   "look": "Huge, bored, chewing gum. Remembers faces.",
+   "magick": false,
+   "full": false,
+   "attr": {
+    "Strength": 2,
+    "Dexterity": 2,
+    "Stamina": 2,
+    "Charisma": 2,
+    "Manipulation": 2,
+    "Appearance": 2,
+    "Perception": 2,
+    "Intelligence": 2,
+    "Wits": 2
+   },
+   "merits": "",
+   "notes": "Lets regulars skip the queue. Hates trouble inside.",
+   "secrets": "Takes £50 to forget a face. Owes money to the club's owner.",
+   "wp": 4,
+   "health": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "m": {
+    "arete": 1,
+    "avatar": 0,
+    "q": 0,
+    "paradox": 0,
+    "sp": {},
+    "paradigm": "",
+    "practice": "",
+    "instruments": "",
+    "resonance": ""
+   },
+   "spells": [],
+   "wpCur": 4,
+   "pools": [
+    {
+     "n": "Spot trouble at the door",
+     "v": 5,
+     "note": "Perception + Alertness"
+    },
+    {
+     "n": "Lean on someone",
+     "v": 6,
+     "note": "Strength + Intimidation"
+    },
+    {
+     "n": "Soak",
+     "v": 3,
+     "note": "Stamina"
+    }
+   ],
+   "attacks": [
+    {
+     "n": "Haymaker",
+     "v": 6,
+     "dmg": 4,
+     "t": "B"
+    },
+    {
+     "n": "Collapsible baton",
+     "v": 5,
+     "dmg": 5,
+     "t": "B"
+    }
+   ],
+   "abil": [],
+   "bg": []
+  },
+  {
+   "id": "bhf6ye0s",
+   "name": "Agent Imogen Hale",
+   "kind": "mage",
+   "status": "active",
+   "role": "Fixer and cleaner",
+   "group": "Technocratic Union",
+   "tags": "example, antagonist",
+   "look": "Grey suit, earpiece, never raises her voice.",
+   "magick": true,
+   "full": true,
+   "attr": {
+    "Strength": 2,
+    "Dexterity": 3,
+    "Stamina": 2,
+    "Charisma": 3,
+    "Manipulation": 4,
+    "Appearance": 3,
+    "Perception": 3,
+    "Intelligence": 3,
+    "Wits": 4
+   },
+   "merits": "",
+   "notes": "",
+   "secrets": "",
+   "wp": 7,
+   "health": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "m": {
+    "arete": 3,
+    "avatar": 2,
+    "q": 4,
+    "paradox": 1,
+    "sp": {
+     "Correspondence": 2,
+     "Forces": 2,
+     "Mind": 3,
+     "Prime": 1
+    },
+    "paradigm": "Everything is data, and data can be managed",
+    "practice": "Social Conditioning",
+    "instruments": "Tablet, earpiece, a calm voice",
+    "resonance": ""
+   },
+   "spells": [
+    {
+     "id": "2uv6s4mh",
+     "name": "Calm Down, Sir",
+     "caster": "",
+     "sp": {
+      "Mind": 2
+     },
+     "look": "coin",
+     "focus": "Soft voice, steady eye contact",
+     "desc": "Drains the anger out of someone so a scene doesn't turn ugly.",
+     "mode": "built",
+     "need": 1,
+     "subject": "person",
+     "feat": 0,
+     "area": 0,
+     "power": "none",
+     "targets": 0,
+     "dmg": 0,
+     "dur": 0,
+     "bmode": "sphere",
+     "base": 6,
+     "wp": 5,
+     "wpk": 0,
+     "mod": 0
+    },
+    {
+     "id": "4qct5fvi",
+     "name": "Taser Burst",
+     "caster": "",
+     "sp": {
+      "Forces": 2
+     },
+     "look": "coin",
+     "focus": "A taser that's a bit too strong",
+     "desc": "A crackling jolt from the 'taser'. Coincidental while she's holding one.",
+     "mode": "built",
+     "need": 1,
+     "subject": "person",
+     "feat": 0,
+     "area": 0,
+     "power": "damagef",
+     "targets": 0,
+     "dmg": 1,
+     "dur": 0,
+     "bmode": "sphere",
+     "base": 6,
+     "wp": 5,
+     "wpk": 0,
+     "mod": 0
+    },
+    {
+     "id": "7i31t44g",
+     "name": "Eyes on the Street",
+     "caster": "",
+     "sp": {
+      "Correspondence": 2
+     },
+     "look": "coin",
+     "focus": "CCTV feeds on her tablet",
+     "desc": "Watches a place she knows from a distance for the scene.",
+     "mode": "built",
+     "need": 1,
+     "subject": "self",
+     "feat": 0,
+     "area": 0,
+     "power": "none",
+     "targets": 0,
+     "dmg": 0,
+     "dur": 1,
+     "bmode": "sphere",
+     "base": 6,
+     "wp": 5,
+     "wpk": 0,
+     "mod": 0
+    }
+   ],
+   "wpCur": 7,
+   "pools": [
+    {
+     "n": "Read a room",
+     "v": 6,
+     "note": "Perception + Alertness + gear"
+    },
+    {
+     "n": "Talk her way past",
+     "v": 7,
+     "note": "Manipulation + Subterfuge"
+    }
+   ],
+   "attacks": [
+    {
+     "n": "Compact pistol",
+     "v": 5,
+     "dmg": 4,
+     "t": "L"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Alertness",
+     "v": 2
+    },
+    {
+     "n": "Subterfuge",
+     "v": 3
+    },
+    {
+     "n": "Firearms",
+     "v": 2
+    },
+    {
+     "n": "Technology",
+     "v": 3
+    },
+    {
+     "n": "Computer",
+     "v": 2
+    },
+    {
+     "n": "Etiquette",
+     "v": 2
+    }
+   ],
+   "bg": [
+    {
+     "n": "Resources",
+     "v": 3
+    },
+    {
+     "n": "Backup",
+     "v": 2
+    },
+    {
+     "n": "Avatar",
+     "v": 2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NPC Vault</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: inputs on the left, the worked result on the right; stacks on phones. */
+:root{
+  --bg:#eef0f5; --surface:#ffffff; --ink:#1b1e2b; --muted:#5d6378; --line:#d6d9e4;
+  --brass:#8f6516; --brass-soft:#f3e7cc; --good:#2f7a4c; --warn:#a35d10; --bad:#b0322f;
+  --chip-good:#dcefe3; --chip-warn:#f8e6cf; --chip-bad:#f6dcdb;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12141c; --surface:#1b1e29; --ink:#e7e8ef; --muted:#9aa0b5; --line:#2e3242;
+  --brass:#e0b45a; --brass-soft:#3a3020; --good:#6fca93; --warn:#f0a95a; --bad:#f08a86;
+  --chip-good:#1f3a2a; --chip-warn:#3d2c17; --chip-bad:#432221; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12141c; --surface:#1b1e29; --ink:#e7e8ef; --muted:#9aa0b5; --line:#2e3242;
+  --brass:#e0b45a; --brass-soft:#3a3020; --good:#6fca93; --warn:#f0a95a; --bad:#f08a86;
+  --chip-good:#1f3a2a; --chip-warn:#3d2c17; --chip-bad:#432221; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:700}
+h1{font-size:1.9rem;letter-spacing:-.01em}
+h2{font-size:1.15rem}
+h3{font-size:.78rem;font-family:var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+p{margin:0}
+.lede{color:var(--muted);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:500 14px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--brass)}
+button.primary{background:var(--brass);border-color:var(--brass);color:var(--surface)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+input,select{font:14px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 9px;width:100%;min-width:0}
+input[type=checkbox]{width:auto;accent-color:var(--brass)}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fields .full{grid-column:1/-1}
+@media (max-width:460px){.fields{grid-template-columns:minmax(0,1fr)}}
+label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted);font-weight:500}
+label.check{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:.88rem}
+.hint{font-size:.8rem;color:var(--muted)}
+/* Spheres */
+.spheres{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px}
+.sph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}
+.sph .n{font-size:.9rem}
+.sph.top .n{font-weight:600;color:var(--brass)}
+.dots{display:flex;gap:3px}
+.dot{width:22px;height:22px;border-radius:50%;padding:0;border:1.5px solid var(--muted);background:transparent}
+.dot.on{background:var(--brass);border-color:var(--brass)}
+/* Modifiers */
+.mods{display:flex;flex-direction:column;gap:12px}
+.modgroup{display:flex;flex-direction:column;gap:6px}
+.mod{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;font-size:.88rem}
+.mod select,.mod input{padding:5px 7px}
+.mod.active span{color:var(--brass);font-weight:600}
+.modtotal{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.88rem;border-top:1px solid var(--line);padding-top:10px}
+.modtotal b{font-family:var(--mono)}
+details>summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"+";font-family:var(--mono);color:var(--muted)}
+details[open]>summary::after{content:"\2212"}
+details[open]>summary{margin-bottom:12px}
+/* Buckets */
+.buckets{display:flex;flex-direction:column;gap:10px}
+.bucket{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.bucket .bn{font-weight:600}
+.bucket .bd{grid-column:1/2;font-size:.8rem;color:var(--muted)}
+.bucket.off{opacity:.5}
+.step{display:flex;align-items:center;gap:6px;grid-row:1/3;grid-column:2}
+.step button{width:34px;height:34px;padding:0;font:600 1.05rem var(--mono)}
+.step output{min-width:2ch;text-align:center;font:500 1.1rem var(--mono);font-variant-numeric:tabular-nums}
+/* Result */
+.result{position:sticky;top:12px}
+@media (max-width:860px){.result{position:static}}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--bg);min-width:0}
+.stat b{display:block;font:500 1.6rem var(--mono);font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:.75rem;color:var(--muted)}
+.stat.hero{background:var(--brass-soft);border-color:var(--brass)}
+.stat.hero b{color:var(--brass)}
+@media (max-width:420px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.big .stat.hero{grid-column:1/-1}}
+.lines{display:flex;flex-direction:column;font-size:.88rem}
+.line{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.line:last-child{border-bottom:0}
+.line span:last-child{text-align:right;font-weight:500}
+.notes{display:flex;flex-direction:column;gap:6px;font-size:.85rem}
+.note{padding:7px 10px;border-radius:7px;background:var(--brass-soft)}
+.note.bad{background:var(--chip-bad);color:var(--bad)}
+.note.good{background:var(--chip-good);color:var(--good)}
+.chip{display:inline-block;font:600 .75rem var(--body);padding:3px 9px;border-radius:99px;letter-spacing:.03em}
+.chip.good{background:var(--chip-good);color:var(--good)}
+.chip.warn{background:var(--chip-warn);color:var(--warn)}
+.chip.bad{background:var(--chip-bad);color:var(--bad)}
+.dice{display:flex;flex-wrap:wrap;gap:5px}
+.die{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font:500 .9rem var(--mono);border:1px solid var(--line);background:var(--bg)}
+.die.s{background:var(--chip-good);color:var(--good);border-color:transparent}
+.die.o{background:var(--chip-bad);color:var(--bad);border-color:transparent}
+.rollrow{display:grid;grid-template-columns:120px auto;gap:10px;align-items:end}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip.sph{background:var(--brass-soft);color:var(--brass);font-family:var(--mono);font-weight:500}
+.note a{color:inherit;font-weight:600}
+.flow{display:flex;flex-direction:column;gap:8px;counter-reset:st}
+.fs{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:.9rem}
+.fs::before{counter-increment:st;content:counter(st);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--brass-soft);color:var(--brass);font:600 .8rem var(--mono)}
+.fs.bad::before{background:var(--chip-bad);color:var(--bad)}
+.fs.good::before{background:var(--chip-good);color:var(--good)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{border-radius:99px;padding:6px 12px}
+.tabs button[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--surface)}
+</style>
+<style>
+.list{display:flex;flex-direction:column;gap:8px}
+.card{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.card:hover{border-color:var(--brass)}
+.card[aria-current="true"]{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass-soft)}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card b{font:600 1rem var(--display)}
+.card .who{font-size:.78rem;color:var(--muted)}
+.card .meta{font:500 .78rem var(--mono);color:var(--muted)}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.9rem;text-align:center}
+.sphgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:460px){.sphgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+textarea{font:inherit;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:70px;resize:vertical;width:100%}
+.danger{color:var(--bad)}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px}
+@media (max-width:460px){.filters{grid-template-columns:1fr}}
+</style>
+<style>
+/* NPC Vault additions: roster on the left, the open sheet on the right. */
+.namein{font:700 1.5rem var(--display);background:transparent;border:0;border-bottom:1px dashed var(--line);border-radius:0;padding:4px 0}
+.namein:focus{border-bottom-color:var(--brass);outline:none}
+.card.gone{opacity:.55}
+.rows{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;gap:6px;align-items:center}
+.row.pool{grid-template-columns:minmax(0,1.4fr) 64px minmax(0,1fr) auto auto}
+.row.atk{grid-template-columns:minmax(0,1.3fr) 56px 56px 64px auto auto}
+.row.ab{grid-template-columns:minmax(0,1fr) 72px auto}
+.row input,.row select{padding:6px 8px}
+.row .x{width:32px;height:32px;padding:0;color:var(--muted)}
+.rowhead{display:grid;gap:6px;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:520px){.row.pool{grid-template-columns:minmax(0,1fr) 56px auto auto}.row.pool .note-in{grid-column:1/-1;order:5}
+ .row.atk{grid-template-columns:minmax(0,1fr) 52px 52px auto}.row.atk .t-in{order:5}.row.atk .rl{order:6}.row.atk .x{order:7}.rowhead{display:none}}
+.track{display:flex;flex-wrap:wrap;gap:6px}
+.hbox{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.68rem;color:var(--muted);min-width:58px}
+.hbox button{width:34px;height:34px;padding:0;font:600 1rem var(--mono);border-radius:6px}
+.hbox button.s1{background:var(--chip-warn);color:var(--warn);border-color:transparent}
+.hbox button.s2{background:var(--chip-bad);color:var(--bad);border-color:transparent}
+.hbox button.s3{background:var(--bad);color:var(--surface);border-color:var(--bad)}
+.wpbox{width:26px;height:26px;padding:0;border-radius:5px}
+.wpbox.on{background:var(--brass);border-color:var(--brass)}
+.mini{display:flex;flex-wrap:wrap;gap:6px}
+.mini button{padding:5px 10px;font-size:.82rem}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:32px;height:32px;padding:0;font:600 1rem var(--mono)}
+.stepper output{min-width:2.5ch;text-align:center;font:500 1.15rem var(--mono);font-variant-numeric:tabular-nums}
+.attrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.attrs{grid-template-columns:minmax(0,1fr)}}
+.attrs fieldset{border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.attrs legend{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:0 4px}
+.attrs label{flex-direction:row;justify-content:space-between;align-items:center;color:var(--ink);font-size:.88rem}
+.attrs select{width:64px}
+.imp{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px dashed var(--brass);border-radius:10px}
+.warnline{color:var(--warn);font-size:.82rem}
+.tabpanel{display:flex;flex-direction:column;gap:18px}
+.wrap{max-width:1440px}
+#detail{display:flex;flex-direction:column;gap:18px;min-width:0}
+.pick{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;padding-block:10px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.pickmain{flex:0 1 440px;min-width:0}
+.pickmain select{font:600 1rem var(--body);padding:9px 10px;background:var(--surface);border-color:var(--brass)}
+.pickf{flex:1 1 320px;min-width:0;align-self:center}
+.pickf>summary{font-size:.88rem;justify-content:flex-start}
+.pickf>summary::after{margin-left:6px}
+.filters3{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+@media (max-width:560px){.filters3{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1000px){
+ .ident .fields{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #t-sheet:not([hidden]),#t-magick:not([hidden]){display:grid;align-items:start}
+ #t-sheet{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+ #t-sheet>.panel{grid-column:1}
+ #t-sheet>.result{grid-column:2;grid-row:1/span 3}
+ .result{top:90px}
+ #t-magick{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr}
+ #t-sheet{grid-template-rows:auto auto 1fr}
+ #t-magick>section{grid-column:1}
+ #t-magick>#sdetail{grid-column:2;grid-row:1/span 2}
+ #t-notes .panel{max-width:900px}
+}
+</style>
+<div class="wrap">
+  <header class="bar" style="justify-content:space-between">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <h1>NPC Vault</h1>
+      <p class="lede">Every NPC in the chronicle in one place. Keep a quick stat block or a full sheet, track their health and Willpower in play, and give your mages their prepared spells, worked out with Dividing Successes and ready to roll.</p>
+    </div>
+    <div class="bar"><button id="new" class="primary" type="button">New NPC</button><button id="export" type="button">Save to a file</button><button id="importB" type="button">Load a file</button><button id="siteB" type="button">Load the repo copy</button><input id="importF" type="file" accept=".json,application/json" hidden></div>
+  </header>
+  <p class="hint" id="msg" role="status"></p>
+  <section class="pick" aria-label="Choose a character">
+    <label class="pickmain">Character<select id="pick"></select></label>
+    <details class="pickf" id="pickf"><summary>Filter the list <span class="hint" id="pickInfo"></span></summary>
+      <div class="filters3"><label>Search<input id="q" type="search" placeholder="Name, role, group or note"></label><label>Kind<select id="fk"></select></label><label>Group<select id="fg"></select></label></div>
+    </details>
+  </section>
+  <div id="detail">
+      <section class="panel ident" aria-label="Who they are">
+        <div class="bar" style="justify-content:space-between;flex-wrap:nowrap"><input id="n-name" class="namein" placeholder="Name" aria-label="Name"><span class="chip" id="kindChip"></span></div>
+        <div class="fields">
+          <label>Kind<select id="n-kind"></select></label>
+          <label>Status<select id="n-status"></select></label>
+          <label>Role or concept<input id="n-role" placeholder="e.g. Club bouncer"></label>
+          <label>Group or faction<input id="n-group" list="groups" placeholder="e.g. Velvet Room staff"></label>
+          <label class="full">Tags<input id="n-tags" placeholder="e.g. ally, chapter 3, owes Jinx a favour"></label>
+          <label class="full">Looks and manner<input id="n-look" placeholder="What the players see first"></label>
+          <label class="check"><input type="checkbox" id="n-magick"> Works Sphere magick</label>
+          <label class="check"><input type="checkbox" id="n-full"> Full sheet</label>
+        </div>
+        <datalist id="groups"></datalist>
+        <div class="tabs" role="tablist" id="tabs"><button type="button" data-tab="sheet">Sheet</button><button type="button" data-tab="magick" id="tabMagick">Magick</button><button type="button" data-tab="notes">Notes</button></div>
+      </section>
+
+      <div class="tabpanel" id="t-sheet">
+        <section class="panel" aria-labelledby="h-trk">
+          <div class="bar" style="justify-content:space-between"><h2 id="h-trk">In play</h2><span class="chip" id="woundChip"></span></div>
+          <h3>Health</h3>
+          <div class="track" id="health"></div>
+          <div class="mini"><button type="button" data-hurt="1">+1 bashing</button><button type="button" data-hurt="2">+1 lethal</button><button type="button" data-hurt="3">+1 aggravated</button><button type="button" data-heal="1">Heal 1</button><button type="button" data-heal="all">Heal all</button></div>
+          <div class="fields">
+            <label>Willpower (permanent)<select id="n-wp"></select></label>
+            <div style="display:flex;flex-direction:column;gap:4px"><span class="hint" id="wpLine">Willpower left</span><div class="track" id="wpTrack"></div></div>
+          </div>
+          <p class="hint" id="derived"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="h-pools">
+          <div class="bar" style="justify-content:space-between"><h2 id="h-pools">Dice pools</h2><button type="button" data-add="pools">Add a pool</button></div>
+          <div class="rowhead row pool"><span>What</span><span>Dice</span><span>Note</span></div>
+          <div class="rows" data-list="pools" id="pools"></div>
+          <div class="bar" style="justify-content:space-between;margin-top:6px"><h3>Attacks</h3><button type="button" data-add="attacks">Add an attack</button></div>
+          <div class="rowhead row atk"><span>Attack</span><span>Dice</span><span>Damage</span><span>Type</span></div>
+          <div class="rows" data-list="attacks" id="attacks"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-full" id="fullSheet">
+          <h2 id="h-full">Full sheet</h2>
+          <div class="attrs" id="attrs"></div>
+          <div class="bar" style="justify-content:space-between"><h3>Abilities</h3><button type="button" data-add="abil">Add an Ability</button></div>
+          <div class="rows" data-list="abil" id="abil"></div>
+          <div class="bar" style="justify-content:space-between"><h3>Backgrounds</h3><button type="button" data-add="bg">Add a Background</button></div>
+          <div class="rows" data-list="bg" id="bg"></div>
+          <label>Merits, Flaws and anything else<textarea id="n-merits" placeholder="e.g. Acute Senses (smell); Nightmares"></textarea></label>
+          <datalist id="abils"></datalist><datalist id="bgs"></datalist>
+        </section>
+
+        <section class="panel result" aria-labelledby="h-roll2" aria-live="polite">
+          <h2 id="h-roll2">Roll</h2>
+          <div class="fields">
+            <label>Dice<input id="g-pool" type="number" min="0" max="30" inputmode="numeric"></label>
+            <label>Difficulty<select id="g-diff"></select></label>
+            <label class="check"><input type="checkbox" id="g-wp"> Spend Willpower (1 automatic success)</label>
+            <label class="check"><input type="checkbox" id="g-wound"> Take off wound penalties</label>
+          </div>
+          <div class="bar"><button id="g-roll" class="primary" type="button">Roll</button><button id="g-dmg" type="button" hidden>Roll damage</button></div>
+          <p class="hint" id="g-label">Press Roll on any pool or attack above, or type a number of dice.</p>
+          <div class="dice" id="g-dice"></div>
+          <div class="notes" id="g-res"></div>
+        </section>
+      </div>
+
+      <div class="tabpanel" id="t-magick" hidden>
+        <section class="panel" aria-labelledby="h-mag">
+          <h2 id="h-mag">Magick</h2>
+          <div class="fields">
+            <label>Arete<select id="m-arete"></select></label>
+            <label>Avatar<select id="m-avatar"></select></label>
+            <div style="display:flex;flex-direction:column;gap:4px"><span class="hint">Quintessence</span><div class="stepper"><button type="button" data-step="q" data-d="-1" aria-label="Spend one Quintessence">−</button><output id="m-q">0</output><button type="button" data-step="q" data-d="1" aria-label="Gain one Quintessence">+</button></div></div>
+            <div style="display:flex;flex-direction:column;gap:4px"><span class="hint">Paradox</span><div class="stepper"><button type="button" data-step="paradox" data-d="-1" aria-label="Remove one Paradox">−</button><output id="m-par">0</output><button type="button" data-step="paradox" data-d="1" aria-label="Add one Paradox">+</button></div></div>
+          </div>
+          <h3>Spheres</h3>
+          <div class="sphgrid" id="m-sph"></div>
+          <div class="fields">
+            <label>Paradigm<input id="m-paradigm" placeholder="e.g. Everything is data"></label>
+            <label>Practice<input id="m-practice" placeholder="e.g. Social Conditioning"></label>
+            <label class="full">Instruments<input id="m-instruments" placeholder="e.g. Tablet, earpiece, a calm voice"></label>
+            <label class="full">Resonance<input id="m-resonance" placeholder="e.g. Cold (Static) 2"></label>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-sp">
+          <div class="bar" style="justify-content:space-between"><h2 id="h-sp">Prepared spells</h2><div class="bar"><button id="sNew" type="button" class="primary">New spell</button><button id="sImpB" type="button">Add from a Spell Book file</button><input id="sImpF" type="file" accept=".json,application/json" hidden></div></div>
+          <div id="imp" class="imp" hidden></div>
+          <div class="list" id="slist"></div>
+        </section>
+
+        <div id="sdetail" class="tabpanel">
+        <section class="panel" aria-labelledby="h-spell">
+          <div class="bar" style="justify-content:space-between"><h2 id="h-spell">The spell</h2><span class="chip" id="lookChip"></span></div>
+          <div class="fields">
+            <label class="full">Name<input id="f-name" placeholder="e.g. Calm Down, Sir"></label>
+            <label>How it looks<select id="f-look"><option value="coin">Coincidental</option><option value="vulg">Vulgar</option></select></label>
+          </div>
+          <h3 style="margin:12px 0 6px">Spheres</h3>
+          <div class="sphgrid" id="sphs"></div>
+          <p class="warnline" id="sphWarn" hidden></p>
+          <h3 style="margin:14px 0 6px">Successes</h3>
+          <div class="fields">
+            <label class="full">How to count them<select id="f-mode"><option value="built">Work it out from Targets, Damage and Duration</option><option value="manual">Type the total myself</option></select></label>
+            <label id="w-need" class="full" hidden>Successes needed<input id="f-need" type="number" min="1" max="60" inputmode="numeric"></label>
+            <label id="w-subj">Aimed at<select id="f-subj"><option value="self">The mage (1)</option><option value="selfx">The mage, extreme or long-lasting (3)</option><option value="person">Another person (2)</option><option value="object">An object or thing (1)</option><option value="area">An area</option></select></label>
+            <label id="w-feat">Base successes<input id="f-feat" type="number" min="0" max="40" inputmode="numeric" placeholder="Minimum"></label>
+            <label id="w-area" class="full" hidden>How big an area<select id="f-area"><option value="0">One person, a door, a car (about 3 m) +0</option><option value="1">A room, a small group, a van (about 10 m) +1</option><option value="2">A house, a street corner (about 30 m) +2</option><option value="4">A building or city block (about 100 m) +4</option><option value="8">A neighbourhood (about 1 km) +8</option><option value="15">A suburb or small town +15</option></select></label>
+            <label id="w-power" class="full">What the successes power<select id="f-power"><option value="none">Nothing in particular</option><option value="damage">Damage</option><option value="damagef">Damage with Forces (one free success)</option><option value="heal">Healing</option></select></label>
+          </div>
+          <div class="buckets" id="w-buckets" style="margin-top:10px">
+            <div class="bucket" id="bT"><span class="bn">Extra targets</span><div class="step"><button type="button" data-b="targets" data-d="-1" aria-label="One fewer extra target">−</button><output id="oT">0</output><button type="button" data-b="targets" data-d="1" aria-label="One more extra target">+</button></div><span class="bd" id="dT">One more subject per success.</span></div>
+            <div class="bucket" id="bD"><span class="bn" id="nD">Extra damage</span><div class="step"><button type="button" data-b="dmg" data-d="-1" aria-label="One fewer damage success">−</button><output id="oD">0</output><button type="button" data-b="dmg" data-d="1" aria-label="One more damage success">+</button></div><span class="bd" id="dD"></span></div>
+            <div class="bucket" id="bU"><span class="bn">Duration</span><div class="step"><button type="button" data-b="dur" data-d="-1" aria-label="One fewer Duration success">−</button><output id="oU">0</output><button type="button" data-b="dur" data-d="1" aria-label="One more Duration success">+</button></div><span class="bd" id="dU"></span></div>
+          </div>
+          <p class="hint" id="needLine"></p>
+          <h3 style="margin:14px 0 6px">Difficulty</h3>
+          <div class="fields">
+            <label>Base difficulty from<select id="f-bmode"><option value="sphere">Highest Sphere + style</option><option value="wp">Resisted by Willpower</option><option value="fixed">A fixed number (Gauntlet and so on)</option></select></label>
+            <label>Standing modifiers (net)<select id="f-mod"></select></label>
+            <label id="w-wp" hidden>Target's Willpower<input id="f-wp" type="number" min="1" max="10" inputmode="numeric"></label>
+            <label id="w-wpk" hidden>Who they are<select id="f-wpk"></select></label>
+            <label id="w-base" class="full" hidden>Base difficulty<select id="f-base"></select></label>
+          </div>
+          <div class="fields" style="margin-top:12px">
+            <label class="full">Focus and instruments<input id="f-focus" placeholder="e.g. Tablet, a muttered phrase"></label>
+            <label class="full">What it does<textarea id="f-desc" placeholder="What happens, any rulings"></textarea></label>
+          </div>
+          <div class="bar" style="margin-top:10px"><button id="sDup" type="button">Duplicate</button><button id="sDel" type="button" class="danger">Delete spell</button></div>
+        </section>
+        <section class="panel result" aria-labelledby="h-roll" aria-live="polite">
+          <h2 id="h-roll">Cast it</h2>
+          <div class="big">
+            <div class="stat"><b id="rDiff">6</b><span>Roll at difficulty</span></div>
+            <div class="stat hero"><b id="rNeed">2</b><span>Successes needed</span></div>
+            <div class="stat"><b id="rPar">0</b><span>Paradox if it works</span></div>
+          </div>
+          <p class="hint" id="diffLine"></p>
+          <div class="fields" style="margin-top:4px">
+            <label>Arete dice<input id="r-arete" type="number" disabled></label>
+            <label>Situational modifiers<select id="r-mod"></select></label>
+            <label>Quintessence spent<input id="r-q" type="number" min="0" max="10" inputmode="numeric"></label>
+            <label class="check" style="align-self:end"><input type="checkbox" id="r-wp"> Spend Willpower (1 automatic success)</label>
+            <label class="check full"><input type="checkbox" id="r-wit"> Sleepers are watching</label>
+            <label class="check full"><input type="checkbox" id="r-fast"> Fast casting: improvised, unpractised, in a single turn (+1)</label>
+            <label class="check full"><input type="checkbox" id="r-rit"> Cast as a ritual: planned, five minutes or more</label>
+          </div>
+          <div class="bar" style="margin-top:10px"><button id="roll" class="primary" type="button">Roll</button><button id="stop" type="button" hidden>Let it go</button></div>
+          <p class="hint" id="tally" hidden></p>
+          <div class="dice" id="dice"></div>
+          <div id="spare" class="buckets" hidden></div>
+          <div class="notes" id="notes"></div>
+        </section>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="t-notes" hidden>
+        <section class="panel" aria-labelledby="h-notes">
+          <h2 id="h-notes">Notes</h2>
+          <label>What the players know<textarea id="n-notes" style="min-height:110px" placeholder="Where they've met, what they've been told"></textarea></label>
+          <label>Storyteller only<textarea id="n-secrets" style="min-height:110px" placeholder="Secrets, plans, who they really work for"></textarea></label>
+          <div class="bar"><button id="copy" type="button">Copy stat block</button><button id="exportOne" type="button">Save this NPC to a file</button><button id="dup" type="button">Duplicate NPC</button><button id="del" type="button" class="danger">Delete NPC</button></div>
+          <p class="hint">Everything saves in this browser as you go. "Save to a file" at the top makes npcs.json for the repo.</p>
+          <p class="hint">The copied stat block leaves out the Storyteller-only notes, so it's safe to paste for players.</p>
+        </section>
+      </div>
+    </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY="neffable-npc-vault";
+const SPH=["Correspondence","Entropy","Forces","Life","Matter","Mind","Prime","Spirit","Time"];
+const KIND={mortal:"Mortal",mage:"Mage",sorcerer:"Sorcerer",night:"Night-Folk",spirit:"Spirit",other:"Other"};
+const STATUS={active:"In play",gone:"Off stage",dead:"Dead"};
+const ATTR=[["Physical",["Strength","Dexterity","Stamina"]],["Social",["Charisma","Manipulation","Appearance"]],["Mental",["Perception","Intelligence","Wits"]]];
+const HL=[["Bruised",0],["Hurt",-1],["Injured",-1],["Wounded",-2],["Mauled",-2],["Crippled",-5],["Incapacitated",null]];
+const HSYM=["","/","X","✱"],HNAME=["empty","bashing","lethal","aggravated"];
+const ABIL=["Alertness","Art","Athletics","Awareness","Brawl","Empathy","Expression","Intimidation","Leadership","Streetwise","Subterfuge","Crafts","Drive","Etiquette","Firearms","Martial Arts","Meditation","Melee","Research","Stealth","Survival","Technology","Academics","Computer","Cosmology","Enigmas","Esoterica","Investigation","Law","Medicine","Occult","Politics","Science"];
+const BGS=["Allies","Arcane","Avatar","Backup","Contacts","Destiny","Dream","Influence","Library","Mentor","Node","Resources","Retainers","Sanctum","Spies","Status","Wonder"];
+const LADDER=["As long as the mage concentrates","One scene","One day","One story","Six months","Storyteller's option"];
+const SUBJ={self:1,selfx:3,person:2,object:1,area:1};
+const WPK=[["Willing or doesn't notice",0],["Unwilling",3],["Mage or Night-Folk",3],["Elder, or a vampire who dominates minds",5],["Forcing a mage or Night-Folk",6],["Forcing an elder",8]];
+const sg=n=>n>0?"+"+n:n<0?"−"+(-n):"0";
+const pl=(n,w,p)=>`${n} ${n===1?w:(p||w+"s")}`;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const str=v=>String(v??"");
+const opts=(a,b,f)=>{let s="";for(let i=a;i<=b;i++)s+=`<option value="${i}">${f?f(i):i}</option>`;return s};
+// Spells use the Spell Book's format, so files move between the two tools.
+function norm(s){const n={id:s.id||uid(),name:str(s.name),caster:str(s.caster),sp:{},look:s.look==="vulg"?"vulg":"coin",focus:str(s.focus),desc:str(s.desc)};
+ SPH.forEach(k=>{if(s.sp&&+s.sp[k])n.sp[k]=clamp(+s.sp[k],0,5)});
+ n.mode=s.mode==="built"?"built":"manual";n.need=clamp(+s.need||1,1,60);
+ n.subject=SUBJ[s.subject]?s.subject:"self";n.feat=clamp(+s.feat||0,0,40);n.area=[0,1,2,4,8,15].includes(+s.area)?+s.area:0;
+ n.power=["none","damage","damagef","heal"].includes(s.power)?s.power:"none";["targets","dmg","dur"].forEach(k=>n[k]=clamp(+s[k]||0,0,30));
+ n.bmode=["sphere","wp","fixed"].includes(s.bmode)?s.bmode:(+s.base?"fixed":"sphere");n.base=+s.base?clamp(+s.base,3,15):6;n.wp=clamp(+s.wp||5,1,10);n.wpk=clamp(+s.wpk||0,0,WPK.length-1);
+ n.mod=clamp(+s.mod||0,-3,3);return n}
+const ROWS={pools:[["n"],["v",0,30],["note"]],attacks:[["n"],["v",0,30],["dmg",0,30],["t"]],abil:[["n"],["v",0,5]],bg:[["n"],["v",0,5]]};
+function rows(a,k){return Array.isArray(a)?a.filter(r=>r&&typeof r==="object").map(r=>{const o={};ROWS[k].forEach(([f,lo,hi])=>o[f]=lo===undefined?str(r[f]):clamp(+r[f]||0,lo,hi));if(k==="attacks"&&!"BLA".includes(o.t||"x"))o.t="B";return o}):[]}
+function normNpc(o){o=o||{};const m=o.m||{};const n={id:o.id||uid(),name:str(o.name),kind:KIND[o.kind]?o.kind:"mortal",status:STATUS[o.status]?o.status:"active",role:str(o.role),group:str(o.group),tags:str(o.tags),look:str(o.look),
+ magick:o.magick!=null?!!o.magick:o.kind==="mage",full:!!o.full,attr:{},merits:str(o.merits),notes:str(o.notes),secrets:str(o.secrets),
+ wp:clamp(+o.wp||5,1,10),health:Array.from({length:7},(_,i)=>clamp(+((o.health||[])[i])||0,0,3)),
+ m:{arete:clamp(+m.arete||1,1,10),avatar:clamp(+m.avatar||0,0,5),q:clamp(+m.q||0,0,99),paradox:clamp(+m.paradox||0,0,99),sp:{},paradigm:str(m.paradigm),practice:str(m.practice),instruments:str(m.instruments),resonance:str(m.resonance)},
+ spells:Array.isArray(o.spells)?o.spells.filter(s=>s&&typeof s==="object").map(norm):[]};
+ n.wpCur=o.wpCur==null?n.wp:clamp(+o.wpCur||0,0,n.wp);
+ ATTR.forEach(g=>g[1].forEach(a=>n.attr[a]=clamp(+(o.attr||{})[a]||2,1,5)));
+ SPH.forEach(k=>{if(m.sp&&+m.sp[k])n.m.sp[k]=clamp(+m.sp[k],0,5)});
+ Object.keys(ROWS).forEach(k=>n[k]=rows(o[k],k));sortHealth(n);return n}
+function sortHealth(n){n.health.sort((a,b)=>b-a)}
+const SEED=()=>[
+ {name:"Dez Mallory",kind:"mortal",role:"Bouncer at the Velvet Room",group:"Velvet Room staff",tags:"example, door, bribable",look:"Huge, bored, chewing gum. Remembers faces.",wp:4,
+  pools:[{n:"Spot trouble at the door",v:5,note:"Perception + Alertness"},{n:"Lean on someone",v:6,note:"Strength + Intimidation"},{n:"Soak",v:3,note:"Stamina"}],
+  attacks:[{n:"Haymaker",v:6,dmg:4,t:"B"},{n:"Collapsible baton",v:5,dmg:5,t:"B"}],notes:"Lets regulars skip the queue. Hates trouble inside.",secrets:"Takes £50 to forget a face. Owes money to the club's owner."},
+ {name:"Agent Imogen Hale",kind:"mage",role:"Fixer and cleaner",group:"Technocratic Union",tags:"example, antagonist",look:"Grey suit, earpiece, never raises her voice.",wp:7,full:true,
+  attr:{Strength:2,Dexterity:3,Stamina:2,Charisma:3,Manipulation:4,Appearance:3,Perception:3,Intelligence:3,Wits:4},
+  abil:[{n:"Alertness",v:2},{n:"Subterfuge",v:3},{n:"Firearms",v:2},{n:"Technology",v:3},{n:"Computer",v:2},{n:"Etiquette",v:2}],bg:[{n:"Resources",v:3},{n:"Backup",v:2},{n:"Avatar",v:2}],
+  pools:[{n:"Read a room",v:6,note:"Perception + Alertness + gear"},{n:"Talk her way past",v:7,note:"Manipulation + Subterfuge"}],attacks:[{n:"Compact pistol",v:5,dmg:4,t:"L"}],
+  m:{arete:3,avatar:2,q:4,paradox:1,sp:{Correspondence:2,Forces:2,Mind:3,Prime:1},paradigm:"Everything is data, and data can be managed",practice:"Social Conditioning",instruments:"Tablet, earpiece, a calm voice"},
+  spells:[
+   {name:"Calm Down, Sir",sp:{Mind:2},look:"coin",mode:"built",subject:"person",focus:"Soft voice, steady eye contact",desc:"Drains the anger out of someone so a scene doesn't turn ugly."},
+   {name:"Taser Burst",sp:{Forces:2},look:"coin",mode:"built",subject:"person",power:"damagef",dmg:1,focus:"A taser that's a bit too strong",desc:"A crackling jolt from the 'taser'. Coincidental while she's holding one."},
+   {name:"Eyes on the Street",sp:{Correspondence:2},look:"coin",mode:"built",subject:"self",dur:1,focus:"CCTV feeds on her tablet",desc:"Watches a place she knows from a distance for the scene."}]}
+].map(normNpc);
+let npcs=[],cur=null,tab="sheet",scur=null,flt={q:"",k:"",g:""};
+let R={mod:0,q:0,wp:false,wit:false,fast:false,rit:false},G={pool:6,diff:6,wp:false,wound:true,label:"",dice:"",res:null,after:null};
+let C=null;const fresh=()=>({tally:0,rolls:0,pen:0,done:false,spare:{t:0,d:0,u:0},msg:null,dice:""});
+let stored=null;try{stored=localStorage.getItem(KEY)}catch(e){}
+try{const v=JSON.parse(stored);if(v&&Array.isArray(v.npcs)){npcs=v.npcs.map(normNpc);cur=v.cur;tab=v.tab||"sheet";Object.assign(R,v.R||{});Object.assign(G,{diff:v.G&&v.G.diff||6,wound:v.G?v.G.wound!==false:true})}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({npcs,cur,tab,R,G:{diff:G.diff,wound:G.wound}}))}catch(e){}};
+const npc=()=>npcs.find(n=>n.id===cur);
+const spell=()=>{const n=npc();return n&&n.spells.find(s=>s.id===scur)};
+// static options
+$("fk").innerHTML=`<option value="">Everyone</option>`+Object.entries(KIND).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("n-kind").innerHTML=Object.entries(KIND).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("n-status").innerHTML=Object.entries(STATUS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("n-wp").innerHTML=opts(1,10);$("m-arete").innerHTML=opts(1,10);$("m-avatar").innerHTML=opts(0,5);$("g-diff").innerHTML=opts(2,10);
+$("abils").innerHTML=ABIL.map(a=>`<option value="${a}">`).join("");$("bgs").innerHTML=BGS.map(a=>`<option value="${a}">`).join("");
+$("attrs").innerHTML=ATTR.map(([g,list])=>`<fieldset><legend>${g}</legend>${list.map(a=>`<label>${a}<select data-attr="${a}">${opts(1,5)}</select></label>`).join("")}</fieldset>`).join("");
+$("m-sph").innerHTML=SPH.map(s=>`<label>${s}<select data-ms="${s}">${opts(0,5,n=>n||"—")}</select></label>`).join("");
+$("f-mod").innerHTML=$("r-mod").innerHTML=[-3,-2,-1,0,1,2,3].map(n=>`<option value="${n}">${sg(n)}</option>`).join("");
+$("f-base").innerHTML=opts(3,15);
+$("f-wpk").innerHTML=WPK.map((w,i)=>`<option value="${i}">${w[0]} (${sg(w[1])})</option>`).join("");
+$("sphs").innerHTML=SPH.map(s=>`<label>${s}<select data-s="${s}">${opts(0,5,n=>n||"—")}</select></label>`).join("");
+// ---------- roster ----------
+const woundPen=n=>{let i=-1;n.health.forEach((h,j)=>{if(h)i=j});return i<0?0:HL[i][1]};
+function renderList(){const q=flt.q.toLowerCase();const groups=[...new Set(npcs.map(n=>n.group).filter(Boolean))].sort();
+ $("fg").innerHTML=`<option value="">All groups</option>`+groups.map(g=>`<option ${g===flt.g?"selected":""}>${esc(g)}</option>`).join("");
+ $("groups").innerHTML=groups.map(g=>`<option value="${esc(g)}">`).join("");$("fk").value=flt.k;
+ const list=npcs.filter(n=>(!flt.k||n.kind===flt.k)&&(!flt.g||n.group===flt.g)&&(!q||[n.name,n.role,n.group,n.tags,n.notes,n.secrets].join(" ").toLowerCase().includes(q)));
+ if(cur&&!list.some(n=>n.id===cur)&&npc())list.unshift(npc());
+ const by={};list.forEach(n=>{(by[n.group||"No group"]=by[n.group||"No group"]||[]).push(n)});
+ const lbl=n=>`${n.name||"Unnamed NPC"} · ${KIND[n.kind]}${n.role?` · ${n.role}`:""}${n.status!=="active"?` (${STATUS[n.status]})`:""}`;
+ $("pick").innerHTML=list.length?Object.keys(by).sort((a,b)=>(a==="No group")-(b==="No group")||a.localeCompare(b)).map(g=>`<optgroup label="${esc(g)}">${by[g].map(n=>`<option value="${n.id}">${esc(lbl(n))}</option>`).join("")}</optgroup>`).join(""):`<option value="">${npcs.length?"Nobody matches the filter":"No NPCs yet. Press New NPC"}</option>`;
+ $("pick").value=cur||"";const shown=list.filter(n=>n.id===cur?(!flt.k||n.kind===flt.k)&&(!flt.g||n.group===flt.g):true).length;
+ $("pickInfo").textContent=flt.q||flt.k||flt.g?`(showing ${shown} of ${npcs.length})`:`(${pl(npcs.length,"NPC")})`}
+// ---------- sheet ----------
+const FIELDS=[["n-name","name"],["n-kind","kind"],["n-status","status"],["n-role","role"],["n-group","group"],["n-tags","tags"],["n-look","look"],["n-merits","merits"],["n-notes","notes"],["n-secrets","secrets"]];
+const MFIELDS=[["m-paradigm","paradigm"],["m-practice","practice"],["m-instruments","instruments"],["m-resonance","resonance"]];
+function renderNpc(){const n=npc();$("detail").hidden=!n;if(!n)return;
+ FIELDS.forEach(([id,k])=>$(id).value=n[k]);$("n-wp").value=n.wp;$("n-magick").checked=n.magick;$("n-full").checked=n.full;
+ document.querySelectorAll("[data-attr]").forEach(e=>e.value=n.attr[e.dataset.attr]);
+ MFIELDS.forEach(([id,k])=>$(id).value=n.m[k]);$("m-arete").value=n.m.arete;$("m-avatar").value=n.m.avatar;
+ document.querySelectorAll("[data-ms]").forEach(e=>e.value=n.m.sp[e.dataset.ms]||0);
+ ["pools","attacks","abil","bg"].forEach(renderRows);
+ $("g-diff").value=G.diff;$("g-pool").value=G.pool;$("g-wp").checked=G.wp;$("g-wound").checked=G.wound;
+ if(!n.magick&&tab==="magick")tab="sheet";renderTabs();renderHead();renderTrack();renderG();renderMagick()}
+function renderHead(){const n=npc();$("kindChip").textContent=KIND[n.kind]+(n.status!=="active"?" · "+STATUS[n.status]:"");$("kindChip").className="chip "+(n.status==="dead"?"bad":n.kind==="mage"?"warn":"good");
+ $("tabMagick").hidden=!n.magick;$("fullSheet").hidden=!n.full;
+ const a=n.attr;$("derived").textContent=n.full?`Initiative ${a.Dexterity+a.Wits} (Dexterity + Wits) · Soak ${a.Stamina} bashing (Stamina)`:"Tick Full sheet for Attributes, Abilities and Backgrounds.";}
+function renderTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));["sheet","magick","notes"].forEach(t=>$("t-"+t).hidden=t!==tab)}
+function renderTrack(){const n=npc();const pen=woundPen(n);
+ $("health").innerHTML=HL.map(([nm,p],i)=>`<div class="hbox"><button type="button" class="s${n.health[i]}" data-h="${i}" aria-label="${nm}: ${HNAME[n.health[i]]}">${HSYM[n.health[i]]}</button>${nm}${p?` ${p}`:""}</div>`).join("");
+ const hurt=n.health.some(Boolean);$("woundChip").textContent=pen===null?"Incapacitated":pen?`Wound penalty ${pen}`:hurt?"Bruised, no penalty":"Unhurt";$("woundChip").className="chip "+(pen===null?"bad":pen?"warn":"good");
+ $("wpTrack").innerHTML=Array.from({length:n.wp},(_,i)=>`<button type="button" class="wpbox${i<n.wpCur?" on":""}" data-w="${i}" aria-label="Set Willpower left to ${i+1}"></button>`).join("");
+ $("wpLine").textContent=`Willpower left: ${n.wpCur} of ${n.wp}`}
+function renderRows(k){const n=npc();const el=$(k);const L=n[k];
+ const x=i=>`<button type="button" class="x" data-del="${i}" aria-label="Remove this row">×</button>`;
+ if(!L.length){el.innerHTML=`<p class="hint">${{pools:"No dice pools yet. Add the rolls you'll make most, like Perception + Alertness.",attacks:"No attacks yet.",abil:"No Abilities yet.",bg:"No Backgrounds yet."}[k]}</p>`;return}
+ el.innerHTML=L.map((r,i)=>{const v=`value="${esc(r.n)}"`;
+  if(k==="pools")return `<div class="row pool" data-i="${i}"><input data-k="n" ${v} placeholder="e.g. Brawl attack" aria-label="What the pool is for"><input data-k="v" type="number" min="0" max="30" value="${r.v}" aria-label="Dice"><input class="note-in" data-k="note" value="${esc(r.note)}" placeholder="e.g. Dexterity + Brawl" aria-label="Note"><button type="button" class="rl" data-roll="${i}">Roll</button>${x(i)}</div>`;
+  if(k==="attacks")return `<div class="row atk" data-i="${i}"><input data-k="n" ${v} placeholder="e.g. Knife" aria-label="Attack"><input data-k="v" type="number" min="0" max="30" value="${r.v}" aria-label="Attack dice"><input data-k="dmg" type="number" min="0" max="30" value="${r.dmg}" aria-label="Damage dice"><select class="t-in" data-k="t" aria-label="Damage type">${["B","L","A"].map(t=>`<option ${t===r.t?"selected":""}>${t}</option>`).join("")}</select><button type="button" class="rl" data-roll="${i}">Roll</button>${x(i)}</div>`;
+  return `<div class="row ab" data-i="${i}"><input data-k="n" ${v} list="${k==="abil"?"abils":"bgs"}" placeholder="${k==="abil"?"e.g. Streetwise":"e.g. Contacts"}" aria-label="Name"><select data-k="v" aria-label="Dots">${opts(0,5)}</select>${x(i)}</div>`}).join("");
+ if(k==="abil"||k==="bg")el.querySelectorAll("select").forEach((s,i)=>s.value=L[i].v)}
+function renderG(){$("g-label").textContent=G.label||"Press Roll on any pool or attack above, or type a number of dice.";$("g-dice").innerHTML=G.dice;$("g-res").innerHTML=G.res?`<p class="note ${G.res[0]}">${G.res[1]}</p>`:"";$("g-dmg").hidden=!G.after;if(G.after)$("g-dmg").textContent=`Roll damage (${G.after.n} dice)`}
+function render(){renderList();renderNpc();save()}
+// roster events
+$("pick").addEventListener("change",e=>{const id=e.target.value;if(!id)return;if(id!==cur){cur=id;scur=null;C=null;G.label="";G.dice="";G.res=null;G.after=null}render()});
+$("q").addEventListener("input",e=>{flt.q=e.target.value;renderList()});
+$("fk").addEventListener("input",e=>{flt.k=e.target.value;renderList()});
+$("fg").addEventListener("input",e=>{flt.g=e.target.value;renderList()});
+$("new").addEventListener("click",()=>{const n=normNpc({group:flt.g,kind:flt.k||"mortal"});npcs.unshift(n);cur=n.id;tab="sheet";flt.q="";$("q").value="";render();$("n-name").focus()});
+// sheet events
+FIELDS.forEach(([id,k])=>$(id).addEventListener("input",e=>{const n=npc();if(!n)return;n[k]=e.target.value;if(k==="kind"&&n.kind==="mage"&&!n.magick){n.magick=true;$("n-magick").checked=true}save();renderList();renderHead();if(k==="kind")renderTabs()}));
+$("n-magick").addEventListener("input",e=>{const n=npc();n.magick=e.target.checked;if(!n.magick&&tab==="magick")tab="sheet";save();renderList();renderHead();renderTabs()});
+$("n-full").addEventListener("input",e=>{const n=npc();n.full=e.target.checked;save();renderHead()});
+$("n-wp").addEventListener("input",e=>{const n=npc();const old=n.wp;n.wp=+e.target.value;if(n.wpCur===old||n.wpCur>n.wp)n.wpCur=n.wp;save();renderList();renderTrack()});
+$("attrs").addEventListener("input",e=>{const n=npc();const a=e.target.dataset.attr;if(!a)return;n.attr[a]=+e.target.value;save();renderHead()});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;save();renderTabs()});
+$("health").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(!b)return;const n=npc();const i=+b.dataset.h;n.health[i]=(n.health[i]+1)%4;sortHealth(n);save();renderTrack();renderList()});
+document.querySelector(".mini").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=npc();
+ if(b.dataset.hurt){const i=n.health.indexOf(0);if(i<0){$("msg").textContent=`${n.name||"They"} has no health levels left to fill.`;return}n.health[i]=+b.dataset.hurt}
+ else if(b.dataset.heal==="all")n.health.fill(0);else{let i=-1;n.health.forEach((h,j)=>{if(h)i=j});if(i>=0)n.health[i]=0}
+ sortHealth(n);save();renderTrack();renderList()});
+$("wpTrack").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;const n=npc();const v=+b.dataset.w+1;n.wpCur=n.wpCur===v?v-1:v;save();renderTrack();renderList()});
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{const n=npc();const k=b.dataset.add;n[k].push(rows([{}],k)[0]);save();renderRows(k);const ins=$(k).querySelectorAll('[data-k="n"]');ins[ins.length-1].focus()}));
+["pools","attacks","abil","bg"].forEach(k=>{const el=$(k);
+ el.addEventListener("input",e=>{const f=e.target.dataset.k;const row=e.target.closest("[data-i]");if(!f||!row)return;const n=npc();const spec=ROWS[k].find(s=>s[0]===f);n[k][+row.dataset.i][f]=spec[1]===undefined?e.target.value:clamp(+e.target.value||0,spec[1],spec[2]);save()});
+ el.addEventListener("click",e=>{const n=npc();const d=e.target.closest("[data-del]");if(d){n[k].splice(+d.dataset.del,1);save();renderRows(k);return}
+  const r=e.target.closest("[data-roll]");if(r){const row=n[k][+r.dataset.roll];G.pool=row.v;$("g-pool").value=row.v;doRoll(row.n||(k==="attacks"?"Attack":"Pool"),row.v,k==="attacks"?row:null)}})});
+// plain dice roller
+const d10=n=>Array.from({length:Math.max(0,n)},()=>1+Math.floor(Math.random()*10));
+const dieHtml=(x,d)=>`<span class="die ${x>=d?"s":x===1?"o":""}">${x}</span>`;
+function doRoll(label,pool,atk){const n=npc();const pen=G.wound?woundPen(n):0;G.after=null;
+ if(pen===null){G.label=label;G.dice="";G.res=["bad",`${n.name||"They"} is Incapacitated and can't act. Untick wound penalties to roll anyway.`];renderG();return}
+ if(G.wp&&n.wpCur<1){G.res=["bad","No Willpower left to spend."];renderG();return}
+ const dice=Math.max(0,pool+pen);const d=G.diff;
+ G.label=`${label}: ${pl(pool,"die","dice")}${pen?` ${sg(pen)} wounds`:""} at difficulty ${d}${G.wp?", spending Willpower":""}.`;
+ if(!dice&&!G.wp){G.dice="";G.res=["bad","No dice left to roll."];renderG();return}
+ const r=d10(dice),hits=r.filter(x=>x>=d).length,ones=r.filter(x=>x===1).length;
+ if(G.wp){n.wpCur--;renderTrack();renderList()}
+ const net=Math.max(0,hits-ones)+(G.wp?1:0),botch=!hits&&ones>0&&!G.wp;
+ G.dice=r.map(x=>dieHtml(x,d)).join("")+(G.wp?`<span class="die s" title="Willpower">W</span>`:"");
+ if(botch)G.res=["bad",`Botch! ${pl(ones,"one")} and no successes.`];
+ else if(!net)G.res=["","No successes. It fails."];
+ else{G.res=["good",`${pl(net,"success","successes")}.`];
+  if(atk){const nd=atk.dmg+net-1;G.after={n:nd,t:atk.t};G.res[1]+=` It hits. Damage is ${atk.dmg} dice${net>1?` + ${net-1} for the extra ${net-1===1?"success":"successes"}`:""} = ${nd} dice of ${{B:"bashing",L:"lethal",A:"aggravated"}[atk.t]}.`}}
+ save();renderG()}
+$("g-roll").addEventListener("click",()=>doRoll("Roll",clamp(+$("g-pool").value||0,0,30),null));
+$("g-dmg").addEventListener("click",()=>{if(!G.after)return;const a=G.after;const r=d10(a.n),hits=r.filter(x=>x>=6).length;
+ G.label=`Damage: ${pl(a.n,"die","dice")} at difficulty 6. Ones don't cancel successes on damage.`;G.dice=r.map(x=>dieHtml(x,6)).join("");
+ G.res=[hits?"good":"",`${pl(hits,"health level")} of ${{B:"bashing",L:"lethal",A:"aggravated"}[a.t]} damage before the target soaks.`];G.after=null;renderG()});
+$("g-pool").addEventListener("input",e=>{G.pool=clamp(+e.target.value||0,0,30)});
+$("g-diff").addEventListener("input",e=>{G.diff=+e.target.value;save()});
+$("g-wp").addEventListener("input",e=>{G.wp=e.target.checked});
+$("g-wound").addEventListener("input",e=>{G.wound=e.target.checked;save()});
+// ---------- magick ----------
+function renderMagick(){const n=npc();if(!n.magick)return;$("m-q").textContent=n.m.q;$("m-par").textContent=n.m.paradox;renderSpellList();renderSpell()}
+MFIELDS.forEach(([id,k])=>$(id).addEventListener("input",e=>{npc().m[k]=e.target.value;save()}));
+$("m-arete").addEventListener("input",e=>{npc().m.arete=+e.target.value;save();renderList();renderSpell()});
+$("m-avatar").addEventListener("input",e=>{npc().m.avatar=+e.target.value;save()});
+$("m-sph").addEventListener("input",e=>{const s=e.target.dataset.ms;if(!s)return;npc().m.sp[s]=+e.target.value;save();renderSpellList();renderCalc()});
+document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{const m=npc().m;const k=b.dataset.step;m[k]=clamp(m[k]+(+b.dataset.d),0,99);save();renderMagick()}));
+function parts(s){if(s.mode!=="built")return {need:s.need,manual:true};
+ const min=SUBJ[s.subject],bs=Math.max(min,s.feat),area=s.subject==="area"?s.area:0,targets=s.subject==="area"?0:s.targets;
+ const pow=s.power!=="none",dmg=pow?s.dmg:0,free=s.power==="damagef"?1:0;
+ const powered=bs+dmg+free;let levels=pow&&powered>1?2*(powered-1):0;const capped=levels>20;if(capped)levels=20;
+ const freeStep=s.subject==="person"&&!pow?1:0,steps=s.dur+freeStep;
+ const dur=s.dur>=6?"Permanent":(pow&&s.power!=="heal"&&steps===0)?"Instant":LADDER[Math.min(steps,5)];
+ return {need:bs+area+targets+dmg+s.dur,min,bs,area,targets,dmg,levels,capped,steps,freeStep,dur,pow}}
+function calc(s,tonight=true){const top=Math.max(0,...SPH.map(k=>+(s.sp[k]||0)));const vul=s.look==="vulg";const wit=tonight&&R.wit;
+ let base,bl;if(s.bmode==="wp"){const k=WPK[s.wpk];base=s.wp+k[1];bl=`Willpower ${s.wp}${k[1]?` + ${k[1]}`:""}`}
+ else if(s.bmode==="fixed"){base=s.base;bl=`Fixed base ${base}`}
+ else{const add=vul?(wit?5:4):3;base=top+add;bl=`Sphere ${top} + ${add} (${vul?wit?"vulgar, witnessed":"vulgar":"coincidental"})`}
+ const raw=s.mod+(tonight?(+R.mod||0)+(R.fast&&!R.rit?1:0)-(+R.q||0):0);const net=clamp(raw,-3,3);
+ const pen=tonight&&C?C.pen:0;const d=Math.max(3,base+net)+pen;const thresh=Math.max(0,d-9);const P=parts(s);const need=P.need+thresh;
+ const pOk=vul?1:0;const pB=vul?(wit?2+2*top:1+top):top;return {top,base,bl,net,raw,pen,d,thresh,need,P,pOk,pB,vul}}
+const short=(n,s)=>SPH.filter(k=>(s.sp[k]||0)>(n.m.sp[k]||0));
+function renderSpellList(){const n=npc();
+ $("slist").innerHTML=n.spells.length?n.spells.map(s=>{const c=calc(s,false);const sp=SPH.filter(k=>s.sp[k]).map(k=>`${k} ${s.sp[k]}`).join(" / ")||"No Spheres yet";const miss=short(n,s);
+  return `<button class="card" type="button" data-sid="${s.id}" aria-current="${s.id===scur}"><span class="top"><b>${esc(s.name||"Untitled spell")}</b><span class="who">${c.vul?"Vulgar":"Coincidental"}</span></span><span class="meta">${sp}</span><span class="meta">Difficulty ${Math.min(9,c.d)} · ${pl(c.need,"success","successes")}${miss.length?` · <span class="warnline">needs more ${miss.join(", ")}</span>`:""}</span></button>`}).join(""):`<div class="empty">No prepared spells yet. Press New spell, or add some from a Spell Book file.</div>`}
+function renderSpell(){const s=spell();$("sdetail").hidden=!s;if(!s)return;
+ [["f-name","name"],["f-look","look"],["f-need","need"],["f-mod","mod"],["f-base","base"],["f-focus","focus"],["f-desc","desc"],["f-mode","mode"],["f-subj","subject"],["f-area","area"],["f-power","power"],["f-bmode","bmode"],["f-wp","wp"],["f-wpk","wpk"]].forEach(([id,k])=>$(id).value=s[k]);
+ $("f-feat").value=s.feat||"";document.querySelectorAll("[data-s]").forEach(e=>e.value=s.sp[e.dataset.s]||0);
+ $("r-mod").value=R.mod;$("r-q").value=R.q;["wp","wit","fast","rit"].forEach(k=>$("r-"+k).checked=R[k]);renderCalc()}
+function renderCalc(){const s=spell();if(!s)return;const n=npc();const c=calc(s),P=c.P,built=s.mode==="built";
+ $("r-arete").value=n.m.arete;const miss=short(n,s);$("sphWarn").hidden=!miss.length;$("sphWarn").textContent=miss.length?`${n.name||"This NPC"} doesn't have enough ${miss.map(k=>`${k} (has ${n.m.sp[k]||0}, needs ${s.sp[k]})`).join(", ")}.`:"";
+ $("w-need").hidden=built;["w-subj","w-feat","w-power","w-buckets"].forEach(id=>$(id).hidden=!built);$("w-area").hidden=!built||s.subject!=="area";
+ if(built){$("f-feat").placeholder=`Minimum ${P.min}`;const area=s.subject==="area";
+  $("bT").classList.toggle("off",area);$("bT").querySelectorAll("button").forEach(b=>b.disabled=area);$("dT").textContent=area?"An area already catches everyone in it.":`${P.targets+1} subject${P.targets?"s":""} in all.`;
+  $("bD").classList.toggle("off",!P.pow);$("bD").querySelectorAll("button").forEach(b=>b.disabled=!P.pow);$("nD").textContent=s.power==="heal"?"Extra healing":"Extra damage";
+  $("dD").textContent=!P.pow?"Pick Damage or Healing above first.":`${pl(P.levels,"health level")} ${s.power==="heal"?"healed":"of damage"}${P.capped?" (the cap)":""}.`;
+  $("dU").textContent=`${P.dur}${P.freeStep&&s.dur<6?" (the first step comes free with the 2 for a person)":""}.`;
+  $("oT").textContent=P.targets;$("oD").textContent=P.dmg;$("oU").textContent=s.dur;
+  const bits=[`${P.bs} base`];if(P.area)bits.push(`${P.area} area`);if(P.targets)bits.push(`${P.targets} targets`);if(P.dmg)bits.push(`${P.dmg} ${s.power==="heal"?"healing":"damage"}`);if(s.dur)bits.push(`${s.dur} Duration`);
+  $("needLine").textContent=`${bits.join(" + ")} = ${pl(P.need,"success","successes")}.`}else $("needLine").textContent="";
+ $("w-wp").hidden=$("w-wpk").hidden=s.bmode!=="wp";$("w-base").hidden=s.bmode!=="fixed";
+ $("lookChip").textContent=c.vul?"Vulgar":"Coincidental";$("lookChip").className="chip "+(c.vul?"bad":"good");
+ $("rDiff").textContent=Math.min(9,c.d);$("rNeed").textContent=c.need;$("rPar").textContent=c.pOk;
+ $("diffLine").textContent=`${c.bl}${c.net?` ${sg(c.net)} modifiers`:""}${c.pen?` +${c.pen} for carrying on`:""} = ${c.d}${c.d>9?`, rolls at 9 with ${pl(c.thresh,"more success","more successes")} needed`:""}.${c.raw!==c.net?` Modifiers come to ${sg(c.raw)}, capped at ${sg(c.net)}.`:""} Paradox on a botch: ${c.pB}.`;
+ const N=[];if(!c.top)N.push(["bad","Give it at least one Sphere."]);
+ if(c.need>5&&!R.rit)N.push(["",`${c.need} successes is a lot for one go. Tick "Cast as a ritual" if there's time to plan.`]);
+ if(s.bmode==="wp")N.push(["","The Willpower difficulty is a base difficulty, so the ±3 cap doesn't touch it. Coincidental or vulgar only decides Paradox."]);
+ else if(s.bmode==="fixed")N.push(["","A fixed base difficulty (like the Gauntlet) sits outside the ±3 cap. Modifiers still apply on top."]);
+ if(built&&s.dur>=6){N.push(["","Permanent: six Duration successes on top of the base."]);if(s.sp.Correspondence)N.push([s.sp.Prime>=4?"good":"bad","A permanent Correspondence or space Effect also needs a Prime 4 anchor."])}
+ if(built&&s.power==="damagef"&&!s.sp.Forces)N.push(["bad","The free damage success is for Forces attacks. Add Forces or pick plain Damage."]);
+ if(R.q>n.m.q)N.push(["bad",`${n.name||"They"} only has ${n.m.q} Quintessence.`]);
+ $("notes").innerHTML=N.map(x=>`<p class="note ${x[0]}">${x[1]}</p>`).join("")+(C&&C.msg?`<p class="note ${C.msg[0]}">${C.msg[1]}</p>`:"");
+ renderCast(c,s)}
+function renderCast(c,s){const going=C&&C.rolls&&!C.done&&!C.over;
+ $("roll").textContent=going?"Keep going":C&&(C.done||C.over)?"Cast it again":"Roll";$("stop").hidden=!going;
+ $("tally").hidden=!(C&&C.rolls);if(C&&C.rolls)$("tally").textContent=`${pl(C.tally,"success","successes")} of ${c.need} after ${pl(C.rolls,"roll")}.`;
+ $("dice").innerHTML=C?C.dice:"";
+ const sp=$("spare");const left=C&&C.done?C.tally-c.need:0;sp.hidden=!(left>0);if(!left){sp.innerHTML="";return}
+ const used=C.spare.t+C.spare.d+C.spare.u,free=left-used,P=c.P,heal=s.power==="heal";
+ const row=(k,name,desc)=>`<div class="bucket"><span class="bn">${name}</span><div class="step"><button type="button" data-sp="${k}" data-d="-1" aria-label="Take one back from ${name}" ${C.spare[k]?"":"disabled"}>−</button><output>${C.spare[k]}</output><button type="button" data-sp="${k}" data-d="1" aria-label="Put one into ${name}" ${free?"":"disabled"}>+</button></div><span class="bd">${desc}</span></div>`;
+ let tD,tU,tT;if(P.manual){tT=`+${C.spare.t} subject${C.spare.t===1?"":"s"}`;tD=`+${2*C.spare.d} health levels`;tU=`+${C.spare.u} step${C.spare.u===1?"":"s"} up the Duration ladder`}
+ else{const area=s.subject==="area";tT=area?"An area already catches everyone.":`${pl(P.targets+1+C.spare.t,"subject")} in all`;
+  if(P.pow){const lv=Math.min(20,2*(P.bs+P.dmg+(s.power==="damagef"?1:0)+C.spare.d-1));tD=`${lv} health levels ${heal?"healed":"of damage"} in all`}else tD=`+${2*C.spare.d} health levels`;
+  const st=P.steps+C.spare.u,du=s.dur+C.spare.u;tU=du>=6?"Permanent":LADDER[Math.min(st,5)]}
+ sp.innerHTML=`<p class="hint">${pl(left,"spare success","spare successes")}${free<left?`, ${free} still to place`:""}. Share ${left===1?"it":"them"} out:</p>`+row("t","Targets",tT)+row("d",heal?"Healing":"Damage",tD)+row("u","Duration",tU)}
+$("slist").addEventListener("click",e=>{const b=e.target.closest("[data-sid]");if(!b)return;scur=b.dataset.sid;C=null;renderSpellList();renderSpell();if(innerWidth<860)$("sdetail").scrollIntoView({behavior:"smooth",block:"start"})});
+const updS=(k,v)=>{const s=spell();if(!s)return;s[k]=v;C=null;save();renderSpellList();renderCalc()};
+[["f-name","name"],["f-focus","focus"],["f-desc","desc"],["f-look","look"],["f-mode","mode"],["f-subj","subject"],["f-power","power"],["f-bmode","bmode"]].forEach(([id,k])=>$(id).addEventListener("input",e=>updS(k,e.target.value)));
+[["f-mod","mod",-3,3],["f-base","base",3,15],["f-area","area",0,15],["f-wpk","wpk",0,WPK.length-1],["f-wp","wp",1,10],["f-feat","feat",0,40],["f-need","need",1,60]].forEach(([id,k,a,b])=>$(id).addEventListener("input",e=>updS(k,clamp(+e.target.value||0,a,b))));
+$("f-mode").addEventListener("change",()=>{const s=spell();if(s&&s.mode==="manual"){s.need=Math.max(1,parts({...s,mode:"built"}).need);renderSpell();save()}});
+$("w-buckets").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;const s=spell();if(!s)return;s[b.dataset.b]=clamp(s[b.dataset.b]+(+b.dataset.d),0,30);C=null;save();renderSpellList();renderCalc()});
+$("sphs").addEventListener("input",e=>{const s=spell();if(!s||!e.target.dataset.s)return;s.sp[e.target.dataset.s]=+e.target.value;C=null;save();renderSpellList();renderCalc()});
+[["r-mod","mod"],["r-q","q"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{R[k]=clamp(+e.target.value||0,k==="mod"?-3:0,10);save();renderSpellList();renderCalc()}));
+[["r-wp","wp"],["r-wit","wit"],["r-fast","fast"],["r-rit","rit"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{R[k]=e.target.checked;if(k==="fast"&&R.fast){R.rit=false;$("r-rit").checked=false}if(k==="rit"&&R.rit){R.fast=false;$("r-fast").checked=false}save();renderCalc()}));
+$("sNew").addEventListener("click",()=>{const n=npc();const s=norm({mode:"built",caster:n.name});n.spells.unshift(s);scur=s.id;C=null;save();renderSpellList();renderSpell();$("f-name").focus()});
+$("sDup").addEventListener("click",()=>{const n=npc(),s=spell();if(!s)return;const c=norm({...JSON.parse(JSON.stringify(s)),id:uid()});c.name=(s.name||"Untitled spell")+" (copy)";n.spells.splice(n.spells.indexOf(s)+1,0,c);scur=c.id;C=null;save();renderSpellList();renderSpell()});
+const armed=(btn,label,fn)=>{let t=0;btn.addEventListener("click",()=>{if(Date.now()-t>3000){t=Date.now();btn.textContent="Press again to delete";setTimeout(()=>btn.textContent=label,3000);return}t=0;btn.textContent=label;fn()})};
+armed($("sDel"),"Delete spell",()=>{const n=npc(),s=spell();if(!s)return;const i=n.spells.indexOf(s);n.spells.splice(i,1);scur=(n.spells[i]||n.spells[i-1]||{}).id||null;C=null;save();renderMagick();renderList()});
+// casting: uses the NPC's own Arete, Willpower, Quintessence and Paradox
+$("roll").addEventListener("click",()=>{const s=spell(),n=npc();if(!s)return;if(!C||C.done||C.over)C=fresh();
+ if(!C.rolls&&R.q>n.m.q){C.msg=["bad",`${n.name||"They"} only has ${n.m.q} Quintessence to spend.`];renderCalc();return}
+ if(R.wp&&n.wpCur<1){C.msg=["bad","No Willpower left to spend. Untick it to roll."];renderCalc();return}
+ const c=calc(s);const d=Math.min(9,c.d);const dn=Math.max(1,n.m.arete);
+ if(!C.rolls&&R.q){n.m.q-=R.q;$("m-q").textContent=n.m.q}
+ if(R.wp){n.wpCur--;renderTrack();renderList()}
+ const dice=d10(dn);const hits=dice.filter(x=>x>=d).length,ones=dice.filter(x=>x===1).length;
+ const net=Math.max(0,hits-ones)+(R.wp?1:0);const botch=!hits&&ones>0&&!R.wp;
+ C.dice=dice.map(x=>dieHtml(x,d)).join("")+(R.wp?`<span class="die s" title="Willpower">W</span>`:"");C.rolls++;C.spare={t:0,d:0,u:0};
+ if(botch){C.over=true;n.m.paradox+=c.pB;C.msg=["bad",`Botch! ${pl(ones,"one")} and no successes. ${R.rit?"The ritual collapses":"The spell fails"}${C.tally?` and the ${C.tally} banked ${C.tally===1?"success is":"successes are"} lost`:""}. ${pl(c.pB,"point")} of Paradox added to ${n.name||"their"}'s pool (now ${n.m.paradox}).`];C.tally=0;C.pen=0;save();renderMagick();return}
+ C.tally+=net;
+ if(C.tally>=c.need){C.done=true;C.pen=0;const left=C.tally-c.need;if(c.pOk)n.m.paradox+=c.pOk;C.msg=["good",`${pl(C.tally,"success","successes")}: it works.${c.pOk?` ${c.pOk} Paradox added for the vulgar Effect (now ${n.m.paradox}).`:""}${left?` Share out the spare ${left===1?"one":"ones"} in the boxes above.`:""}`];save();renderMagick();return}
+ let why;if(R.rit){if(!net){C.pen++;why=`A roll with no successes adds +1 to the rest of the ritual (now +${C.pen}).`}else why="It's a ritual, so a small roll carries no penalty."}
+ else if(!net){C.pen=1;why="Carrying on straight after a roll with no successes is always +1."}
+ else if(C.tally*2>c.need){C.pen=0;why="More than half way there, so carrying on costs nothing extra."}
+ else{C.pen=1;why="Carrying on is +1 to the original difficulty until the mage is more than half way."}
+ const nc=calc(s);C.msg=["",`${pl(net,"success","successes")} this roll, ${C.tally} of ${nc.need}. ${why} Keep going at difficulty ${Math.min(9,nc.d)}${nc.thresh?` (+${nc.thresh} threshold)`:""}, or let it go to lose the successes with no Paradox.`];save();renderMagick()});
+$("stop").addEventListener("click",()=>{if(!C)return;C.over=true;C.msg=["",`Let go. The ${pl(C.tally,"success","successes")} fade away with no Paradox. Take a break before trying again at the normal difficulty.`];C.tally=0;C.pen=0;renderCalc()});
+$("spare").addEventListener("click",e=>{const b=e.target.closest("[data-sp]");if(!b||!C)return;C.spare[b.dataset.sp]=Math.max(0,C.spare[b.dataset.sp]+(+b.dataset.d));renderCalc()});
+// add spells from a Spell Book file
+let impList=[];
+$("sImpB").addEventListener("click",()=>$("sImpF").click());
+$("sImpF").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const n=npc();
+ try{const v=JSON.parse(await f.text());impList=(v.book||v.spells||v).filter(s=>s&&typeof s==="object"&&s.sp).map(norm)}catch(err){impList=[]}
+ const box=$("imp");box.hidden=false;if(!impList.length){box.innerHTML=`<p>That file has no spells in it. Pick a file saved from the Spell Book.</p><div class="bar"><button type="button" data-imp="no">Close</button></div>`;return}
+ const mine=impList.some(s=>s.caster.toLowerCase()===n.name.toLowerCase()&&n.name);
+ box.innerHTML=`<p class="hint">Tick the spells to give ${esc(n.name||"this NPC")}.${mine?" Their own spells are already ticked.":""}</p>`+impList.map((s,i)=>`<label class="check"><input type="checkbox" data-pick="${i}" ${!mine||s.caster.toLowerCase()===n.name.toLowerCase()?"checked":""}> ${esc(s.name||"Untitled spell")}${s.caster?` <span class="hint">(${esc(s.caster)})</span>`:""}</label>`).join("")+`<div class="bar"><button type="button" class="primary" data-imp="yes">Add the ticked spells</button><button type="button" data-imp="no">Cancel</button></div>`});
+$("imp").addEventListener("click",e=>{const b=e.target.closest("[data-imp]");if(!b)return;const n=npc();
+ if(b.dataset.imp==="yes"){const picks=[...$("imp").querySelectorAll("[data-pick]:checked")].map(c=>impList[+c.dataset.pick]);picks.forEach(s=>n.spells.push(norm({...s,id:uid(),caster:n.name})));$("msg").textContent=`Added ${pl(picks.length,"spell")} to ${n.name||"this NPC"}.`;if(!scur&&picks.length)scur=n.spells[n.spells.length-picks.length].id;save();renderMagick();renderList()}
+ $("imp").hidden=true;$("imp").innerHTML=""});
+// ---------- notes, copy, files ----------
+function statBlock(n){const L=[`**${n.name||"Unnamed NPC"}** · ${KIND[n.kind]}${n.role?` · ${n.role}`:""}${n.group?` (${n.group})`:""}`];if(n.look)L.push(n.look);
+ L.push(`Willpower ${n.wp} · Health ${7-n.health.filter(Boolean).length}/7`);
+ if(n.full){L.push(ATTR.map(([g,l])=>l.map(a=>`${a.slice(0,3)} ${n.attr[a]}`).join(", ")).join(" | "));const ab=n.abil.filter(a=>a.n&&a.v).map(a=>`${a.n} ${a.v}`).join(", ");if(ab)L.push("Abilities: "+ab);const bg=n.bg.filter(a=>a.n&&a.v).map(a=>`${a.n} ${a.v}`).join(", ");if(bg)L.push("Backgrounds: "+bg);if(n.merits)L.push(n.merits)}
+ n.pools.filter(p=>p.n).forEach(p=>L.push(`${p.n}: ${p.v} dice${p.note?` (${p.note})`:""}`));
+ n.attacks.filter(p=>p.n).forEach(p=>L.push(`${p.n}: ${p.v} dice, ${p.dmg}${p.t} damage`));
+ if(n.magick){L.push(`Arete ${n.m.arete} · ${SPH.filter(k=>n.m.sp[k]).map(k=>`${k} ${n.m.sp[k]}`).join(", ")||"no Spheres"} · Quintessence ${n.m.q} · Paradox ${n.m.paradox}`);
+  n.spells.forEach(s=>{const c=calc(s,false);L.push(`• ${s.name||"Untitled spell"}: ${SPH.filter(k=>s.sp[k]).map(k=>`${k} ${s.sp[k]}`).join("/")}, ${c.vul?"vulgar":"coincidental"}, difficulty ${Math.min(9,c.d)}, ${pl(c.need,"success","successes")}`)})}
+ if(n.notes)L.push(n.notes);return L.join("\n")}
+$("copy").addEventListener("click",async()=>{const n=npc();if(!n)return;const b=$("copy");try{await navigator.clipboard.writeText(statBlock(n));b.textContent="Copied"}catch(e){b.textContent="Couldn't copy"}setTimeout(()=>b.textContent="Copy stat block",1600)});
+$("dup").addEventListener("click",()=>{const n=npc();if(!n)return;const c=normNpc({...JSON.parse(JSON.stringify(n)),id:uid()});c.spells.forEach(s=>s.id=uid());c.name=(n.name||"Unnamed NPC")+" (copy)";npcs.splice(npcs.indexOf(n)+1,0,c);cur=c.id;scur=null;render()});
+armed($("del"),"Delete NPC",()=>{const n=npc();if(!n)return;const i=npcs.indexOf(n);npcs.splice(i,1);cur=(npcs[i]||npcs[i-1]||{}).id||null;scur=null;C=null;render()});
+function download(name,data){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const slug=s=>(s||"npc").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"npc";
+$("export").addEventListener("click",()=>{download("npcs.json",JSON.stringify({npcvault:1,npcs},null,1));$("msg").textContent=`Saved ${pl(npcs.length,"NPC")} to npcs.json.`});
+$("exportOne").addEventListener("click",()=>{const n=npc();if(!n)return;download(slug(n.name)+".json",JSON.stringify({npcvault:1,npcs:[n]},null,1));$("msg").textContent=`Saved ${n.name||"this NPC"} to ${slug(n.name)}.json.`});
+function merge(v,from){const list=(Array.isArray(v)?v:v&&Array.isArray(v.npcs)?v.npcs:[]).filter(o=>o&&typeof o==="object");if(!list.length)return false;let add=0,up=0;
+ list.forEach(o=>{const n=normNpc(o);const i=npcs.findIndex(x=>x.id===n.id);if(i>=0){npcs[i]=n;up++}else{npcs.push(n);add++}});
+ $("msg").textContent=`From ${from}: ${pl(add,"new NPC")}${up?`, ${up} updated to the file's version`:""}.`;if(!npc()&&npcs[0])cur=npcs[0].id;C=null;render();return true}
+$("importB").addEventListener("click",()=>$("importF").click());
+$("importF").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{if(!merge(JSON.parse(await f.text()),f.name))$("msg").textContent="That file has no NPCs in it."}catch(err){$("msg").textContent="That file isn't an NPC Vault file."}});
+async function loadSite(quiet){try{const r=await fetch("npcs.json",{cache:"no-store"});if(!r.ok)throw 0;return merge(await r.json(),"the repo's npcs.json")}catch(e){if(!quiet)$("msg").textContent="Couldn't find npcs.json next to this page. Save to a file, commit npcs.json beside index.html, then try again.";return false}}
+$("siteB").addEventListener("click",()=>loadSite(false));
+(async()=>{if(!stored){if(!(await loadSite(true))){npcs=SEED();cur=npcs[0].id}}if(!npc()&&npcs[0])cur=npcs[0].id;render()})();
+</script>
