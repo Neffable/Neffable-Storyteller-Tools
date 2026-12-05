@@ -1,0 +1,240 @@
+[
+ {
+  "title": "Animals",
+  "file": "animals-generic.json",
+  "count": 14,
+  "groups": [
+   "Animals"
+  ],
+  "ids": [
+   "gen-an-alligator",
+   "gen-an-birdsmall",
+   "gen-an-birdsub",
+   "gen-an-birdlarge",
+   "gen-an-cat",
+   "gen-an-chimp",
+   "gen-an-dogsmall",
+   "gen-an-dogmed",
+   "gen-an-doglarge",
+   "gen-an-horse",
+   "gen-an-leopard",
+   "gen-an-lynx",
+   "gen-an-tiger",
+   "gen-an-wolf"
+  ]
+ },
+ {
+  "title": "Awakened",
+  "file": "awakened-generic.json",
+  "count": 6,
+  "groups": [
+   "Marauders",
+   "Nephandi",
+   "Traditions"
+  ],
+  "ids": [
+   "gen-hive",
+   "gen-nwoinfil",
+   "gen-pillory",
+   "gen-shaman",
+   "gen-widder",
+   "gen-hacktivist"
+  ]
+ },
+ {
+  "title": "Banes",
+  "file": "banes-generic.json",
+  "count": 11,
+  "groups": [
+   "Banes"
+  ],
+  "ids": [
+   "gen-bitterrage",
+   "gen-drattosi",
+   "gen-dreammaker",
+   "gen-greymass",
+   "gen-nexuscrawler",
+   "gen-ooralath",
+   "gen-phantasmus",
+   "gen-psychomachia",
+   "gen-scrag",
+   "gen-scryer",
+   "gen-wyrmhole"
+  ]
+ },
+ {
+  "title": "Constructs and allies",
+  "file": "constructs-generic.json",
+  "count": 15,
+  "groups": [
+   "Constructs",
+   "Technocracy",
+   "Soulflowers"
+  ],
+  "ids": [
+   "gen-hit5",
+   "gen-hit6",
+   "gen-hit7",
+   "gen-hit9",
+   "gen-hit10",
+   "gen-combatshell",
+   "gen-nephshell",
+   "gen-plate",
+   "gen-aegis",
+   "gen-ami",
+   "gen-liona",
+   "gen-blackdaggers",
+   "gen-lazlo",
+   "gen-eva",
+   "gen-floof"
+  ]
+ },
+ {
+  "title": "Fomori",
+  "file": "fomori-generic.json",
+  "count": 6,
+  "groups": [
+   "Fomori"
+  ],
+  "ids": [
+   "gen-fo-feral",
+   "gen-fo-grunt",
+   "gen-fo-infiltrator",
+   "gen-fo-alpha",
+   "gen-fo-burgerman",
+   "gen-fo-brandconvert"
+  ]
+ },
+ {
+  "title": "Mortals",
+  "file": "mortals-generic.json",
+  "count": 30,
+  "groups": [
+   "Mortals · Sleepers",
+   "Mortals · Sleeper templates",
+   "Mortals · Hunters and fringe",
+   "Mortals · Earthbound servants",
+   "Mortals · Exorcists"
+  ],
+  "ids": [
+   "gen-citizen",
+   "gen-thug",
+   "gen-beatcop",
+   "gen-govagent",
+   "gen-badass",
+   "gen-tpl-child",
+   "gen-tpl-kid",
+   "gen-tpl-teen",
+   "gen-tpl-senior",
+   "gen-tpl-everyday",
+   "gen-tpl-hardcase",
+   "gen-tpl-homeless",
+   "gen-tpl-hr",
+   "gen-tpl-power",
+   "gen-tpl-subculture",
+   "gen-witchhunter",
+   "gen-hedgemage",
+   "gen-infernalist",
+   "gen-dilettante",
+   "gen-pdc",
+   "gen-spirittalker",
+   "gen-eb-thug",
+   "gen-eb-idealist",
+   "gen-eb-occultist",
+   "gen-eb-broker",
+   "gen-eb-destroyer",
+   "gen-eb-thieves",
+   "gen-ex-zealot",
+   "gen-ex-holyorder",
+   "gen-ex-believer"
+  ]
+ },
+ {
+  "title": "Paradox Spirits",
+  "file": "paradox-spirits-generic.json",
+  "count": 12,
+  "groups": [
+   "Paradox Spirits"
+  ],
+  "ids": [
+   "gen-judgment",
+   "gen-wrinkle",
+   "gen-alecto",
+   "gen-megaera",
+   "gen-tisiphone",
+   "gen-farandwee",
+   "gen-hex",
+   "gen-swipe",
+   "gen-whisper",
+   "gen-collector",
+   "gen-ichthion",
+   "gen-safin"
+  ]
+ },
+ {
+  "title": "Technocracy",
+  "file": "technocracy-generic.json",
+  "count": 5,
+  "groups": [
+   "Technocracy"
+  ],
+  "ids": [
+   "gen-steelskin",
+   "gen-fieldagent",
+   "gen-scientist",
+   "gen-victor",
+   "gen-blacksuit"
+  ]
+ },
+ {
+  "title": "Weaver Spirits",
+  "file": "weaver-spirits-generic.json",
+  "count": 8,
+  "groups": [
+   "Weaver Spirits"
+  ],
+  "ids": [
+   "gen-patternspider",
+   "gen-netspider",
+   "gen-datapredator",
+   "gen-hunterspider",
+   "gen-geomid",
+   "gen-atomic",
+   "gen-chaosmonitor",
+   "gen-stasisvector"
+  ]
+ },
+ {
+  "title": "Wyld Spirits",
+  "file": "wyld-spirits-generic.json",
+  "count": 9,
+  "groups": [
+   "Wyld Spirits"
+  ],
+  "ids": [
+   "gen-spark",
+   "gen-echo",
+   "gen-serpentine",
+   "gen-unraveler",
+   "gen-vector",
+   "gen-sandoftime",
+   "gen-twister",
+   "gen-vortex",
+   "gen-nameless"
+  ]
+ },
+ {
+  "title": "Wyrm Elementals",
+  "file": "wyrm-elementals-generic.json",
+  "count": 4,
+  "groups": [
+   "Wyrm Elementals"
+  ],
+  "ids": [
+   "gen-furmling",
+   "gen-hruggling",
+   "gen-hogling",
+   "gen-wakshaani"
+  ]
+ }
+]
