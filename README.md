@@ -12,4 +12,4 @@ NPC Vault, Combat Tracker and the Storyteller Guide, as a website: https://neffa
 - **Generic NPC library** (in the NPC Vault) adds the ready-made generic NPCs.
 - **Install**: in Chrome or Edge, use the install button in the address bar. On iPhone or iPad, use Share > Add to Home Screen. It works offline once loaded.
 
-Built 2026-12-05 07:45 UTC. 11 generic sets, 120 NPCs.
+Built 2026-12-05 08:25 UTC. 11 generic sets, 120 NPCs.

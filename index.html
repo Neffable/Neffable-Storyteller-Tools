@@ -287,6 +287,8 @@ body.split #vaultView,body.split #combatView{max-width:none;margin:0;width:auto}
 body.split #combatView{position:sticky;top:0;max-height:100vh;overflow-y:auto;border-left:1px solid var(--line);padding:12px 16px}body.split #combatView h1{font-size:1.5rem}
 body.split #combatView .lede,body.split #combatView .crumb{display:none}
 body.split #combatView .cbgrid{grid-template-columns:1fr}
+body.split #combatView .cbc{cursor:pointer}
+body.split #combatView .cbc.sel{border-left:4px solid var(--brass)}
 @media (max-width:1000px){body.split #splitBox{grid-template-columns:1fr}body.split #combatView{position:static;max-height:none;border-left:0;border-top:1px solid var(--line)}}
 .splitB[aria-pressed="true"]{background:var(--brass);color:var(--bg);border-color:var(--brass)}
 #detail{display:flex;flex-direction:column;gap:18px;min-width:0}
@@ -294,6 +296,34 @@ body.split #combatView .cbgrid{grid-template-columns:1fr}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .pickmain{flex:0 1 440px;min-width:0}
 .pickmain{position:relative}
+.qgP[hidden]{display:none}
+.qgCard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;display:flex;flex-direction:column;gap:6px}
+.qgCard .namein{flex:1;min-width:0}
+.qgQ{margin:0;flex:1}
+.qgA,.qgAb{font-size:.92rem;line-height:1.6}
+.qch{background:var(--brass-soft);border-radius:4px;padding:0 3px;font-weight:600}
+@media (min-width:1100px){#combatView.iniOn .cbgrid{margin-right:360px}}
+@media (max-width:1099px){#combatView.iniOn{padding-bottom:60vh}}
+.cbc.turn{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass)}
+.iniP{position:fixed;right:16px;bottom:16px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--brass);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.3);display:flex;flex-direction:column;max-height:min(75vh,620px)}
+.iniP[hidden]{display:none}
+.iniTop{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line)}
+.iniTop button{padding:3px 9px}
+.iniP.min .iniBody{display:none}.iniP.min .iniTop{border-bottom:0}
+.iniBody{padding:10px 12px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.iniCtl{gap:6px}.iniCtl button{padding:6px 10px}
+.iniList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.iniList li{display:grid;grid-template-columns:16px minmax(0,1fr) 56px auto;align-items:center;gap:6px;padding:4px 4px;border-radius:8px}
+.iniList li.now{background:var(--brass-soft)}
+.iniList li.down{opacity:.5}
+.iniList .mk{color:var(--brass);font-size:.8rem}
+.iniList .nm{cursor:pointer;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.iniList .nm small{display:block;font-weight:400;color:var(--muted);font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iniList input{width:56px;padding:4px 6px;text-align:center}
+.iniList button{padding:2px 7px}
+.iniAdd{flex-wrap:nowrap;gap:6px}.iniAdd input:first-child{flex:1;min-width:0}.iniAdd input[type=number]{width:64px}
+@media (max-width:560px){.iniP{right:8px;left:8px;bottom:8px;width:auto}}
+
 .libList{display:flex;flex-direction:column;gap:2px;margin:8px 0}
 .libRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
 .libRow>div{min-width:0}
@@ -442,6 +472,57 @@ button.tool{cursor:pointer}button.tool:hover{border-color:var(--brass)}
  #t-magick>#sdetail{grid-column:2;grid-row:2/span 2}
  #t-notes .panel{max-width:900px}
 }
+/* Chronicle Keeper */
+#chronView header .chip:not(.good):not(.warn):not(.bad){background:var(--brass-soft);color:var(--brass)}
+#chronView .ckTabs button[aria-pressed="true"] .hint{color:inherit}
+.ckwrap{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:14px;align-items:start}
+.ckside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;gap:10px}
+.ckTypes{display:flex;flex-wrap:wrap;gap:4px}
+.ckTypes button{padding:4px 9px;font-size:.78rem;border-radius:99px}
+.ckTypes button span{color:var(--muted);font-size:.72rem}
+.ckTypes button[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--surface)}
+.ckTypes button[aria-pressed="true"] span{color:inherit}
+.ckList{display:flex;flex-direction:column;gap:2px}
+.ckLh{font:600 .72rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px}
+.ckLi{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:1px solid transparent;background:transparent;padding:6px 9px;width:100%}
+.ckLi span{font-size:.76rem;color:var(--muted)}
+.ckLi.on{background:var(--brass-soft);border-color:var(--brass)}
+.ckLi .ckSum{white-space:normal}
+.ckmain{min-height:420px}
+.ckH{font-size:1.6rem}
+.ckTagRow{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.ckTagRow .chip{border:0;background:var(--brass-soft);color:var(--brass);cursor:pointer}
+.ckFm{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0;font-size:.86rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.ckFm dt{color:var(--muted);text-transform:capitalize}.ckFm dd{margin:0}
+.md{line-height:1.55;font-size:.95rem;overflow-wrap:anywhere}
+.md h2,.md h3,.md h4,.md h5,.md h6{margin:1em 0 .35em}.md h2{font-size:1.25rem}.md h3{font-size:1.08rem}.md h4,.md h5,.md h6{font-size:.98rem}
+.md p{margin:.45em 0}.md ul{margin:.4em 0;padding-left:1.3em}.md li.ol{list-style:decimal}
+.md blockquote{margin:.6em 0;padding:4px 12px;border-left:3px solid var(--line);color:var(--muted)}
+.md pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;font-size:.84rem}
+.md code{font-family:var(--mono);font-size:.86em;background:var(--bg);padding:1px 4px;border-radius:4px}
+.md mark{background:var(--chip-warn);color:inherit}
+.md hr{border:0;border-top:1px solid var(--line);margin:1em 0}
+.cktw{overflow-x:auto}.md table{border-collapse:collapse;font-size:.88rem;margin:.5em 0}.md th,.md td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}.md th{background:var(--bg)}
+.ckl{color:var(--brass);text-decoration:none;border-bottom:1px solid var(--brass-soft)}.ckl:hover{border-bottom-color:var(--brass)}
+.ckl.miss{color:var(--muted);border-bottom-style:dashed}
+a.ckl.chip{border:0;background:var(--brass-soft);margin:2px 2px 0 0}
+.ckco{margin:.6em 0;padding:8px 12px;border-radius:8px;border-left:4px solid var(--brass);background:var(--brass-soft)}
+.ckco-gap,.ckco-question,.ckco-unknown,.ckco-todo{border-left-color:var(--warn);background:var(--chip-warn)}
+.ckco-danger,.ckco-warning,.ckco-bug{border-left-color:var(--bad);background:var(--chip-bad)}
+.ckcot{font-weight:600;margin-bottom:2px}.ckcot>span{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;margin-right:6px;opacity:.8}
+.ckco>.ckcot+p{margin-top:0}
+.ckLinks{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px;font-size:.88rem}
+.ckNpc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.ckGapG{border-top:1px solid var(--line);padding-top:10px}.ckGapG ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:4px}
+.ckGapG label.check{align-items:flex-start}.ckGapG label.check input{flex:none;margin-top:3px}.ckGapG li.done{opacity:.55}.ckGapG li.done label{text-decoration:line-through}
+.ckSessGrid,.ckAiGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start}
+#ckSessList{display:flex;flex-direction:column;gap:4px}
+.ckAiOut:not(:empty){border-top:1px solid var(--line);padding-top:8px}
+.ckIdea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}.ckIdea p{margin:.3em 0}
+.ckDrop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted)}.ckDrop.over{border-color:var(--brass);color:var(--brass)}
+#chronView textarea#ckBody{font-family:var(--mono);font-size:.86rem;min-height:340px}
+.cktk{font-family:var(--mono)}
+@media (max-width:760px){.ckwrap{grid-template-columns:1fr}.ckside{position:static;max-height:none}.ckList{max-height:40vh;overflow:auto}}
 </style>
 <div class="wrap" id="homeView">
   <header class="bar" style="justify-content:space-between">
@@ -471,12 +552,110 @@ button.tool{cursor:pointer}button.tool:hover{border-color:var(--brass)}
       <span class="tdesc">Pull NPCs' health tracks onto one screen for a fight. Damage marked here is saved on their Vault sheets. Add copies for extra mooks.</span>
       <span class="tmeta" id="homeCombat"></span>
     </button>
+    <button type="button" class="tool" data-open="chronicle">
+      <span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5"/><path d="M9 8h6M9 11h4"/></svg></span>
+      <b>Chronicle Keeper</b>
+      <span class="tdesc">Your chronicle notes: characters, places, factions, threads, sessions, items and lore, with [[links]], open gaps, a "previously on" recap, and Obsidian import.</span>
+      <span class="tmeta" id="homeChron"></span>
+    </button>
     <div class="tool soon" aria-disabled="true">
       <span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
       <b>More tools</b>
       <span class="tdesc">Room for the next Storyteller tool.</span>
     </div>
   </div>
+</div>
+<div class="wrap" id="chronView" hidden>
+  <header class="bar" style="justify-content:space-between">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <button type="button" class="crumb" data-open="home">← Storyteller Tools</button>
+      <h1>Chronicle Keeper</h1>
+      <div class="bar"><span class="chip" id="ckSync">Saved in this browser</span><span class="chip" id="ckFchip" hidden></span></div>
+    </div>
+    <div class="bar"><button type="button" class="primary" id="ckNew">New entry</button><button type="button" id="ckExport">Save to a file</button><button type="button" id="ckImportB">Load a file</button><input id="ckImportF" type="file" accept=".json,.md,application/json,text/markdown" multiple hidden></div>
+  </header>
+  <p class="hint" id="ckMsg" role="status"></p>
+  <div class="tabs ckTabs" role="tablist" id="ckTabs"><button type="button" data-ckt="entries">Entries</button><button type="button" data-ckt="gaps">Gaps <span id="ckGapN" class="hint"></span></button><button type="button" data-ckt="sessions">Sessions</button><button type="button" data-ckt="ai" id="ckAiTab" hidden>Ask Claude</button><button type="button" data-ckt="store">Import and storage</button></div>
+
+  <section id="ckEntries" class="ckwrap">
+    <aside class="ckside panel" aria-label="Entries">
+      <input id="ckQ" type="search" placeholder="Search titles, tags and text" aria-label="Search entries">
+      <div class="ckTypes" id="ckTypes"></div>
+      <div class="ckList" id="ckList"></div>
+    </aside>
+    <article class="ckmain panel" id="ckMain" aria-live="polite"></article>
+  </section>
+
+  <section id="ckGaps" class="panel" hidden>
+    <div class="bar" style="justify-content:space-between"><h2>Gaps and open questions</h2><label class="check"><input type="checkbox" id="ckGapDone"> Show answered</label></div>
+    <p class="hint">Collected from [!gap] and [!question] callouts, GAPS: lines, TBD, and sections headed Gaps or Open questions, in chronicle entries and in NPC Vault notes and secrets. Tick Answered once you've settled one; it stays answered until its text changes.</p>
+    <div id="ckGapList"></div>
+  </section>
+
+  <section id="ckSess" hidden>
+    <div class="ckSessGrid">
+      <div class="panel">
+        <div class="bar" style="justify-content:space-between"><h2>Previously on…</h2><span class="bar" style="gap:6px"><label>Sessions <select id="ckPrevN"><option>1</option><option selected>2</option><option>3</option></select></label><button type="button" id="ckPrevCopy">Copy</button><button type="button" id="ckPrevAi" hidden>Narrate it with Claude</button></span></div>
+        <div class="md" id="ckPrev"></div>
+        <div class="md ckAiOut" id="ckPrevNarr" hidden></div>
+      </div>
+      <div class="panel">
+        <div class="bar" style="justify-content:space-between"><h2>Session log</h2><button type="button" class="primary" id="ckNewSess">New session</button></div>
+        <div id="ckSessList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ckAi" hidden>
+    <div class="ckAiGrid">
+      <div class="panel">
+        <h2>Ask the chronicle</h2>
+        <p class="hint">Claude reads your entries, the NPC Vault and the Storyteller Guide to answer.</p>
+        <textarea id="ckAskQ" rows="3" placeholder="e.g. What does the Technocracy know about the cabal so far?"></textarea>
+        <div class="bar"><button type="button" class="primary" id="ckAskGo">Ask</button><button type="button" id="ckAskStop" hidden>Stop</button></div>
+        <div class="md ckAiOut" id="ckAskOut"></div>
+      </div>
+      <div class="panel">
+        <h2>Scene prep</h2>
+        <p class="hint">Describe the scene. Claude drafts it with Vault stat blocks and the guide's rules.</p>
+        <textarea id="ckSceneQ" rows="3" placeholder="e.g. Harry corners Lucas in the Stirling Gardens car park at night"></textarea>
+        <div class="bar"><button type="button" class="primary" id="ckSceneGo">Draft the scene</button><button type="button" id="ckSceneSave" hidden>Save as a thread</button></div>
+        <div class="md ckAiOut" id="ckSceneOut"></div>
+      </div>
+      <div class="panel">
+        <h2>Idea generator</h2>
+        <p class="hint">Hooks built from your open gaps, faction goals and open threads.</p>
+        <div class="bar"><label>Focus <input id="ckIdeaF" placeholder="Optional, e.g. the NWO"></label><button type="button" class="primary" id="ckIdeaGo">Give me 4 ideas</button></div>
+        <div id="ckIdeaOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ckStore" hidden>
+    <div class="ckAiGrid">
+      <div class="panel">
+        <h2>Import from Obsidian</h2>
+        <p class="hint">Pick Markdown files or a whole vault folder, or drop them here. Frontmatter, tags and [[links]] are kept. The type comes from the frontmatter type, else the folder name (Characters, NPCs, Places, Factions, Sessions, Lore and so on). An entry with the same title is updated, not doubled. Characters are linked to Vault NPCs with the same name.</p>
+        <div class="ckDrop" id="ckDrop">Drop .md files or a folder here</div>
+        <div class="bar"><button type="button" id="ckImpFiles">Pick files</button><button type="button" id="ckImpDir">Pick a folder</button><input type="file" id="ckImpFilesF" accept=".md,text/markdown" multiple hidden><input type="file" id="ckImpDirF" webkitdirectory multiple hidden></div>
+        <p class="hint" id="ckImpMsg" role="status"></p>
+      </div>
+      <div class="panel" id="ckFolderP">
+        <h2>OneDrive folder</h2>
+        <p class="hint" id="ckFolderHint">In the installed desktop app, the Chronicle Keeper can also keep every entry as its own Markdown file in a folder, sorted into Characters, Places, Factions and so on. Put the folder in OneDrive and it backs up and syncs; the files open in Obsidian too. Changes made in the files are picked up when you come back to the app (newest wins).</p>
+        <div id="ckFolderUi" hidden>
+          <label>Folder<input id="ckFpath" placeholder="e.g. C:\Users\you\OneDrive\Chronicle" spellcheck="false"></label>
+          <div class="mini" id="ckFsugg"></div>
+          <div class="bar"><button id="ckFuse" class="primary" type="button">Use this folder</button><button id="ckFfind" type="button">Find my OneDrive</button><button id="ckFopen" type="button">Open the folder</button><button id="ckFscan" type="button">Check for changes</button><button id="ckFstop" type="button">Stop using a folder</button></div>
+          <p class="hint" id="ckFstatus" role="status"></p>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Coming later</h2>
+        <p class="hint">Map pins and a timeline.</p>
+      </div>
+    </div>
+  </section>
 </div>
 <div id="guideView" class="guideview" hidden>
   <div class="guidebar"><button type="button" class="crumb" data-open="home">← Storyteller Tools</button><b>Storyteller Guide</b></div>
@@ -489,7 +668,7 @@ button.tool{cursor:pointer}button.tool:hover{border-color:var(--brass)}
       <h1>Combat Tracker</h1>
       <p class="lede">Everyone's health on one screen. Click a box to cycle it, or use the buttons under each track. NPCs stay linked to their Vault sheets.</p>
     </div>
-    <div class="bar"><button type="button" class="splitB">Side by side</button><button type="button" class="primary" id="cbAddB">Add to the fight</button><button type="button" id="cbHealAll">Heal everyone</button><button type="button" id="cbClear">Clear the fight</button></div>
+    <div class="bar"><button type="button" class="splitB">Side by side</button><button type="button" class="primary" id="cbAddB">Add to the fight</button><button type="button" id="cbHealAll">Heal everyone</button><button type="button" id="cbClear">Clear the fight</button><button type="button" id="iniB" aria-pressed="false">Initiative</button></div>
   </header>
   <section class="panel cbadd" id="cbAdd" hidden aria-label="Add to the fight">
     <div class="bar" style="justify-content:space-between"><h2>Add to the fight</h2><button type="button" id="cbAddX">Close</button></div>
@@ -503,6 +682,16 @@ button.tool{cursor:pointer}button.tool:hover{border-color:var(--brass)}
   </section>
   <p class="hint" id="cbMsg" role="status"></p>
   <div class="cbgrid" id="cbGrid"></div>
+  <aside class="iniP" id="iniP" hidden aria-label="Initiative">
+    <div class="iniTop"><span id="iniHead"></span><span class="bar" style="gap:4px;flex-wrap:nowrap"><button type="button" id="iniMin">Hide</button><button type="button" id="iniX" aria-label="Close initiative">×</button></span></div>
+    <div class="iniBody">
+      <div class="bar iniCtl"><button type="button" id="iniRoll" class="primary">Roll</button><button type="button" id="iniPrev" aria-label="Previous turn">◀</button><button type="button" id="iniNext" class="primary">Next turn ▶</button><button type="button" id="iniNew">New round</button></div>
+      <ol class="iniList" id="iniList"></ol>
+      <div class="bar iniAdd"><input id="iniPc" placeholder="Add a PC" aria-label="PC name"><input id="iniPcV" type="number" inputmode="numeric" placeholder="Init" aria-label="PC initiative"><button type="button" id="iniAddGo">Add</button></div>
+      <label class="check"><input type="checkbox" id="iniRe"> Roll again every round</label>
+      <div class="bar" style="justify-content:space-between"><span class="hint" id="iniMsg" role="status"></span><button type="button" id="iniReset">Reset</button></div>
+    </div>
+  </aside>
 </div>
 <div class="wrap" id="vaultView" hidden>
   <header class="bar" style="justify-content:space-between">
@@ -512,9 +701,14 @@ button.tool{cursor:pointer}button.tool:hover{border-color:var(--brass)}
       <div class="bar"><span class="chip" id="sync">Loading…</span><span class="chip" id="fchip" hidden></span></div>
       <p class="lede">Every NPC in the chronicle in one place. Keep a quick stat block or a full sheet, track their health and Willpower in play, and give your mages their prepared spells, worked out with Dividing Successes and ready to roll.</p>
     </div>
-    <div class="bar"><button type="button" class="splitB">Side by side</button><button id="new" class="primary" type="button">New NPC</button><button id="export" type="button">Save to a file</button><button id="importB" type="button">Load a file</button><button id="installB" type="button" hidden>Install as app</button><input id="importF" type="file" accept=".json,application/json" hidden></div>
+    <div class="bar"><button type="button" class="splitB">Side by side</button><button id="new" class="primary" type="button">New NPC</button><button id="qgB" type="button">Quick NPC</button><button id="export" type="button">Save to a file</button><button id="importB" type="button">Load a file</button><button id="installB" type="button" hidden>Install as app</button><input id="importF" type="file" accept=".json,application/json" hidden></div>
   </header>
   <p class="hint" id="msg" role="status"></p>
+  <section class="panel qgP" id="qgP" hidden aria-label="Quick NPC">
+    <div class="bar" style="justify-content:space-between"><h2>Quick NPC</h2><button type="button" id="qgX">Close</button></div>
+    <p class="hint">Roll a new character from any generic NPC: traits with a range in the template's notes are rolled inside it, and it gets a name and a quirk. Saved NPCs go in the Quick NPCs group.</p>
+    <div id="qgBody"></div>
+  </section>
   <details class="fold" id="libPanel" hidden>
     <summary><span class="foldT">Generic NPC library</span><span class="hint" id="libSum"></span></summary>
     <div class="foldBody"><p class="hint">Ready-made generic NPCs. Add a set to put it in your Vault. Adding a set again updates those NPCs to the latest version.</p>
@@ -1926,14 +2120,19 @@ $("attrs").addEventListener("input",e=>{const n=npc();const a=e.target.dataset.a
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;save();renderTabs()});
 $("health").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(!b)return;const n=npc();const i=+b.dataset.h;n.health[i]=(n.health[i]+1)%4;sortHealth(n);save();renderTrack();renderList()});
 // A tracker ticked "Soaks hits" (like Naomi's Pain Mantle) pays for damage before the health track: 1 point per level, whatever the damage type (Ethan, 2026-12-04).
+// Worse damage sits above lighter damage. A level pushed past Incapacitated upgrades the top bashing box to lethal. The Incapacitated box holding lethal or aggravated is death (Ethan); holding bashing is unconscious.
+function hitTrack(h,t){const full=h.indexOf(0)<0;const a=h.filter(Boolean);a.push(t);a.sort((x,y)=>y-x);let over=0;if(a.length>h.length)over=a.pop();
+ let conv=false;if(over){const j=a.indexOf(1);if(j>=0){a[j]=Math.max(2,Math.min(over,3));conv=true}}
+ for(let k=0;k<h.length;k++)h[k]=a[k]||0;return {dead:h[h.length-1]>=2,conv,full}}
+function hitMsg(r,who,t){return r.dead?`${who} is Incapacitated with lethal or aggravated damage: dead.`:r.conv?`${who} is past Incapacitated: the bashing turns into lethal (the top bashing box is now lethal).`:r.full?`${who} is Incapacitated with bashing: unconscious. The worse damage moves up the track.`:""}
 function takeHit(n,t){if(n.spi&&!spBody(n)){const S=n.spi;if(S.cur<=0)return [false,`${n.name||"The spirit"} has no Essence left: it has already dissipated.`];S.cur--;
   return [true,S.cur?`−1 Essence, now ${S.cur} of ${S.ess}.`:`Essence 0: ${n.name||"the spirit"} dissipates into the Umbra for ${pl(spHours(n),"hour")} (20 − Gnosis), then re-forms with 1 Essence and flees to Slumber.`]}
  if(spBody(n)&&n.health.indexOf(0)<0){const M=n.spi.mat;M.over++;if(M.over>=5){M.on=false;M.over=0;n.health=Array(7).fill(0);return [true,`Past its body's limit: the form disperses and ${n.name||"the spirit"} is banished to the Umbra to Slumber.`]}return [true,`Its bought health levels are gone: ${M.over} of 5 more levels before its Essence dissipates back to the Umbra.`]}
  if(n.vamp&&n.health.indexOf(0)<0)return [false,t===3?`${n.name||"The vampire"} is Incapacitated and takes aggravated damage: Final Death.`:`${n.name||"The vampire"} is Incapacitated and takes more ${t===1?"bashing":"lethal"}: it falls into torpor.`];
  const sk=(n.trk||[]).find(x=>x.soak&&x.v>0);
  if(sk){const cost=1;const nm=sk.n||"The tracker";if(sk.v>=cost){sk.v-=cost;return [true,`${nm} took it: −${cost}, now ${sk.v} of ${sk.max}.${sk.v?"":" It has collapsed."}`]}
-  sk.v=0;const i=n.health.indexOf(0);if(i<0)return [false,`${nm} collapses, and ${n.name||"they"} has no health levels left.`];n.health[i]=t;return [true,`${nm} collapses (not enough left to pay ${cost}). The level goes on the health track.`]}
- const i=n.health.indexOf(0);if(i<0)return [false,`${n.name||"They"} has no health levels left to fill.`];n.health[i]=t;if(n.vamp&&n.health.indexOf(0)<0)return [true,t===3?"Incapacitated by aggravated damage: Final Death.":`Incapacitated. Spend blood to recover; no actions until healed.${n.vamp.blood?"":" No blood left: instant torpor."}`];return [true,""]}
+  sk.v=0;const r=hitTrack(n.health,t);if(r.dead)n.status="dead";return [true,`${nm} collapses (not enough left to pay ${cost}). The level goes on the health track.${r.dead||r.conv||r.full?" "+hitMsg(r,n.name||"They",t):""}`]}
+ const r=hitTrack(n.health,t);if(r.dead&&!n.vamp)n.status="dead";if(!n.vamp&&(r.dead||r.conv||r.full))return [true,hitMsg(r,n.name||"They",t)];if(n.vamp&&n.health.indexOf(0)<0)return [true,t===3?"Incapacitated by aggravated damage: Final Death.":`Incapacitated. Spend blood to recover; no actions until healed.${n.vamp.blood?"":" No blood left: instant torpor."}`];return [true,""]}
 function renderTrk(){const n=npc();if(!n)return;const L=n.trk;
  $("trk").innerHTML=L.length?L.map((t,i)=>`<div class="row tk" data-i="${i}"><input class="tn" data-t="n" value="${esc(t.n)}" placeholder="e.g. Essence" aria-label="Tracker name"><button type="button" class="tb" data-tv="-1" aria-label="One less">−</button><output>${t.v} / ${t.max}</output><button type="button" class="tb" data-tv="1" aria-label="One more">+</button><input data-t="max" type="number" min="0" max="99" value="${t.max}" aria-label="Maximum" title="Maximum"><input class="note-in" data-t="note" value="${esc(t.note)}" placeholder="Note" aria-label="Note"><label class="sk" title="Damage is paid from this before the health track"><input type="checkbox" data-t="soak" ${t.soak?"checked":""}> Soaks hits</label><button type="button" class="x" data-tdel="${i}" aria-label="Remove this tracker">×</button></div>`).join(""):`<p class="hint">None. Use trackers for Essence, Rage, Gnosis, Faith, Torment, ammunition or anything that counts up and down.</p>`}
 $("trkAdd").addEventListener("click",()=>{const n=npc();n.trk.push({n:"",v:10,max:10,soak:false,note:""});save();renderTrk();const ins=$("trk").querySelectorAll(".tn");ins[ins.length-1].focus()});
@@ -2293,8 +2492,8 @@ const cbSoak=n=>{if(!n)return "";if(isFera(n)){const f=n.fera,M=SPM[f.sp];return
 function renderCombat(){const live=FIGHT.filter(f=>f.own||cbNpc(f));if(live.length!==FIGHT.length){FIGHT=live;cbSave()}
  $("cbGrid").innerHTML=FIGHT.length?FIGHT.map(f=>{const n=cbNpc(f),h=cbHealth(f);const pen=woundPen({health:h});
   const name=f.own?f.label:(n.name||"Unnamed NPC");const sub=n?[KIND[n.kind],n.role,f.own?"copy":"linked to the Vault"].filter(Boolean).join(" · "):"Quick extra";
-  return `<div class="cbc${pen===null?" down":""}" data-k="${f.k}"><div class="top"><div><div class="nm">${esc(name)}</div><div class="sub">${esc(sub)}</div></div>
-   <span class="bar" style="gap:6px;flex-wrap:nowrap"><span class="chip ${pen===null?"bad":pen?"warn":"good"}">${pen===null?"Incapacitated":pen?`Wound penalty ${pen}`:h.some(Boolean)?"Bruised":"Unhurt"}</span><button type="button" class="x" data-cx aria-label="Take ${esc(name)} out of the fight">×</button></span></div>
+  return `<div class="cbc${pen===null?" down":""}${n&&n.id===cur?" sel":""}" data-k="${f.k}"><div class="top"><div><div class="nm">${esc(name)}</div><div class="sub">${esc(sub)}</div></div>
+   <span class="bar" style="gap:6px;flex-wrap:nowrap"><span class="chip ${pen===null?"bad":pen?"warn":"good"}">${(f.own?f.dead:n&&n.status==="dead")?"Dead":pen===null?"Incapacitated":pen?`Wound penalty ${pen}`:h.some(Boolean)?"Bruised":"Unhurt"}</span><button type="button" class="x" data-cx aria-label="Take ${esc(name)} out of the fight">×</button></span></div>
    ${cbEss(f,n)!=null?`<div class="sub"><b>Essence ${cbEss(f,n)} / ${n.spi.ess}</b>${cbEss(f,n)?"":` · dissipated for ${pl(spHours(n),"hour")}`} · every level that gets past soak costs 1</div><div class="essbar"><div class="essfill" style="width:${n.spi.ess?Math.round(100*cbEss(f,n)/n.spi.ess):0}%"></div></div>`:`<div class="track">${hl(h.length).map(([nm,p],i)=>`<div class="hbox"><button type="button" class="s${h[i]}" data-ch="${i}" aria-label="${esc(name)}, ${nm}: ${HNAME[h[i]]}">${HSYM[h[i]]}</button>${nm}${p?` ${p}`:""}</div>`).join("")}</div>`}
    <div class="mini"><button type="button" data-cd="1">+1 bashing</button><button type="button" data-cd="2">+1 lethal</button><button type="button" data-cd="3">+1 aggravated</button><button type="button" data-cheal="1">Heal 1</button>${!f.own?`<button type="button" data-cgo>Open sheet</button>`:""}</div>
    ${cbSoak(n)?`<div class="sub">${esc(cbSoak(n))}</div>`:""}${n&&!f.own&&n.trk.length?`<div class="sub">${n.trk.map(t=>`${esc(t.n||"Tracker")} ${t.v}/${t.max}${t.soak?" (soaks hits)":""}`).join(" · ")}</div>`:""}</div>`}).join(""):`<div class="empty">Nobody in the fight yet. Press Add to the fight and tick the NPCs you need.</div>`}
@@ -2316,21 +2515,22 @@ $("cbAddGo").addEventListener("click",()=>{const ids=[...$("cbList").querySelect
 $("cbQuickGo").addEventListener("click",()=>{const nm=$("cbQuick").value.trim()||"Extra";FIGHT.push({k:uid(),npc:"",own:true,label:nm,health:[0,0,0,0,0,0,0]});$("cbQuick").value="";cbSave();renderCombat()});
 $("cbQuick").addEventListener("keydown",e=>{if(e.key==="Enter")$("cbQuickGo").click()});
 $("cbGrid").addEventListener("click",e=>{const card=e.target.closest("[data-k]");if(!card)return;const f=FIGHT.find(x=>x.k===card.dataset.k);if(!f)return;const h=cbHealth(f);
+ if(document.body.classList.contains("split")&&!e.target.closest("[data-cx]")){const sn=cbNpc(f);if(sn&&sn.id!==cur){cur=sn.id;scur=null;C=null;G.label="";G.dice="";G.res=null;G.after=null;render();renderCombat()}}
  const b=e.target.closest("button");if(!b)return;
  if(b.hasAttribute("data-cx")){FIGHT=FIGHT.filter(x=>x!==f);cbSave();renderCombat();return}
  if(b.hasAttribute("data-cgo")){cur=f.npc;scur=null;C=null;tab="sheet";showView("npc-vault",true);return}
  if(b.dataset.ch!==undefined){const i=+b.dataset.ch;h[i]=(h[i]+1)%4}
  else if(b.dataset.cd){const sn=cbNpc(f);if(f.own&&sn&&cbEss(f,sn)!=null){if(f.ess<=0){$("cbMsg").textContent="No Essence left: it has dissipated.";return}f.ess--;$("cbMsg").textContent=f.ess?`−1 Essence, now ${f.ess}.`:`Essence 0: it dissipates for ${pl(spHours(sn),"hour")}.`;cbSave();renderCombat();return}
-  const n=f.own?null:cbNpc(f);if(n){const [ok,m]=takeHit(n,+b.dataset.cd);$("cbMsg").textContent=m;if(!ok)return;cbAfter(f);return}const i=h.indexOf(0);if(i<0){$("cbMsg").textContent="No health levels left to fill.";return}h[i]=+b.dataset.cd}
- else if(b.dataset.cheal){const sn=cbNpc(f);if(sn&&cbEss(f,sn)!=null){if(f.own)f.ess=Math.min(sn.spi.ess,f.ess+1);else sn.spi.cur=Math.min(sn.spi.ess,sn.spi.cur+1);cbAfter(f);return}let i=-1;h.forEach((v,j)=>{if(v)i=j});if(i>=0)h[i]=0}else return;
+  const n=f.own?null:cbNpc(f);if(n){const [ok,m]=takeHit(n,+b.dataset.cd);$("cbMsg").textContent=m;if(!ok)return;cbAfter(f);return}const r=hitTrack(h,+b.dataset.cd);$("cbMsg").textContent=hitMsg(r,f.label||"They",+b.dataset.cd);if(r.dead)f.dead=true}
+ else if(b.dataset.cheal){f.dead=false;const sn=cbNpc(f);if(sn&&cbEss(f,sn)!=null){if(f.own)f.ess=Math.min(sn.spi.ess,f.ess+1);else sn.spi.cur=Math.min(sn.spi.ess,sn.spi.cur+1);cbAfter(f);return}let i=-1;h.forEach((v,j)=>{if(v)i=j});if(i>=0)h[i]=0}else return;
  if(!b.dataset.cd)$("cbMsg").textContent="";cbAfter(f)});
 $("cbHealAll").addEventListener("click",()=>{if(!FIGHT.length)return;FIGHT.forEach(f=>{const h=cbHealth(f);if(h)h.fill(0)});cbSave();save();renderList();renderCombat();$("cbMsg").textContent="Everyone healed, including their Vault sheets."});
 armed($("cbClear"),"Clear the fight",()=>{FIGHT=[];cbSave();renderCombat();$("cbMsg").textContent="Fight cleared. The NPCs' sheets keep their damage."});
 var VIEW="home";
 function homeInfo(){const e=$("homeVault");if(!e)return;const hc=$("homeCombat");if(hc){const k=(FIGHT||[]).filter(f=>f.npc?npcs.some(n=>n.id===f.npc):true).length;hc.textContent=k?`${pl(k,"combatant")} in the current fight`:"No fight set up"}const live=npcs.filter(n=>n.status!=="dead").length;
  e.textContent=npcs.length?`${pl(npcs.length,"NPC")}${live<npcs.length?`, ${live} still alive`:""} · ${$("sync").textContent}`:$("sync").textContent}
-function showView(v,push){VIEW=["npc-vault","combat","guide"].includes(v)?v:"home";$("guideView").hidden=VIEW!=="guide";if(VIEW==="guide"&&!$("guideF").src)$("guideF").src="storyteller-guide.html";$("homeView").hidden=VIEW!=="home";$("vaultView").hidden=VIEW!=="npc-vault";$("combatView").hidden=VIEW!=="combat";
- document.title={home:"Storyteller Tools","npc-vault":"NPC Vault · Storyteller Tools",combat:"Combat Tracker · Storyteller Tools",guide:"Storyteller Guide · Storyteller Tools"}[VIEW];homeInfo();if(VIEW==="combat")renderCombat();else if(VIEW==="npc-vault"&&npc())render();
+function showView(v,push){VIEW=["npc-vault","combat","guide","chronicle"].includes(v)?v:"home";$("chronView").hidden=VIEW!=="chronicle";$("guideView").hidden=VIEW!=="guide";if(VIEW==="guide"&&!$("guideF").src)$("guideF").src="storyteller-guide.html";$("homeView").hidden=VIEW!=="home";$("vaultView").hidden=VIEW!=="npc-vault";$("combatView").hidden=VIEW!=="combat";
+ document.title={home:"Storyteller Tools","npc-vault":"NPC Vault · Storyteller Tools",combat:"Combat Tracker · Storyteller Tools",guide:"Storyteller Guide · Storyteller Tools",chronicle:"Chronicle Keeper · Storyteller Tools"}[VIEW];if(VIEW==="chronicle"){try{ckRender()}catch(e){}}homeInfo();if(VIEW==="combat")renderCombat();else if(VIEW==="npc-vault"&&npc())render();
  if(push){try{history.replaceState(null,"",VIEW==="home"?location.pathname+location.search:"#"+VIEW)}catch(e){}}applySplit();window.scrollTo(0,0)}
 // Side by side: the NPC Vault with the Combat Tracker beside it (damage syncs both ways as usual)
 let SPLIT=false;try{SPLIT=localStorage.getItem(KEY+"-split")==="1"}catch(e){}
@@ -2455,6 +2655,432 @@ async function connect(){const cl=window.claude;if(!cl||!cl.use){setSync("Saved 
  setSync("Connecting…","");const t=setTimeout(()=>{if(!ready)setSync("Can't reach app storage yet","warn")},10000);
  COL.onSnapshot(snap=>{if(ready){changes(snap);return}if(snap.metadata.fromCache)return;clearTimeout(t);initial(snap)},
   e=>{clearTimeout(t);COL=null;setSync("App storage is off","warn")})}
+// ---------- Quick NPC generator: rolls a fresh NPC from any generic template in the Vault
+const QG={t:"",c:null,ch:new Set(),vary:true};
+const QFIRST="Aaliyah Abdi Aiden Akira Alana Alejandro Amara Andile Anh Arjun Ash Aroha Bea Bilal Blair Bo Bronwyn Callum Carmen Cass Chen Chidi Cleo Dae Dana Darius Dev Dimitri Eli Elif Emeka Esme Farah Finn Freya Gabe Gemma Hana Harley Hiro Imani Ines Isla Jai Jade Jarrah Jonah Juno Kai Kalani Keira Kemal Kip Lachie Lana Leon Lena Luca Mae Mai Malik Marisol Mateo Mia Milo Nadia Nico Noor Obi Olek Omar Paz Priya Quinn Rafi Ravi Reza Rhea Rosa Ruby Sam Sasha Sefa Shay Siobhan Sione Tam Tariq Tess Theo Uma Vik Wren Xan Yara Yusuf Zane Zara Zofia".split(" ");
+const QLAST="Abara Adeyemi Ahmed Anand Arslan Barker Bello Brennan Bui Castro Chau Cole Costa Cruz Dang Delaney Diaz Doyle Duarte Ekwueme Ellis Farouk Ferris Flores Gallo Garrick Grant Gupta Haddad Hale Harris Holt Huang Ibrahim Ivanova Jansen Jung Kader Kaur Kelly Khoury Kim Kowalski Lam Larkin Lee Lindqvist Lopez Lowe Mackay Malouf Marsh Mbeki Moreau Murphy Nakamura Ng Novak O'Brien Okafor Oyelaran Park Patel Pham Quinlan Rahman Reyes Riley Rossi Russo Saleh Santos Schultz Shah Silva Singh Sokolov Stone Takahashi Tan Teale Torres Tran Vance Varga Walsh Wang Watts Webb Wilde Wu Yilmaz Young Zhou".split(" ");
+const QANIMAL="Ash Biscuit Bramble Brutus Cinder Clover Dusk Ember Fang Flint Ghost Gus Hazel Juniper Koda Luna Maple Midnight Mischief Moss Nettle Old Grey Pepper Rook Rusty Sable Scar Scout Shadow Smudge Sooty Storm Thistle Tiny Tuck Whisper Willow Ziggy".split(" ");
+const QEPI="of the Cracked Mirror|of Rust and Rain|Who Counts Doors|of the Third Hour|Under the Overpass|of Spilled Ink|of the Empty Lot|Who Hums Off-Key|of Burnt Sugar|of the Last Train|of Static|Who Remembers Names|of the Dry Riverbed|of Broken Glass|of the Long Shadow|Who Never Blinks|of the Flickering Sign|of Salt and Iron|of the Quiet Stair|of Old Smoke".split("|");
+const QQ={
+ person:["Hums the same three bars of a song, over and over.","Never sits with their back to a door.","Collects matchbooks from places they've never been.","Calls everyone 'mate', including the police.","Has a nervous laugh at exactly the wrong moments.","Keeps a pocket notebook and writes down licence plates.","Chews ice constantly.","Swears by astrology and asks everyone their star sign.","Is allergic to cats and terrified of dogs.","Quotes old films no one has seen.","Wears one glove, always the left.","Talks to their car.","Overly polite right up until they aren't.","Is two days into quitting smoking and furious about it.","Always knows the time without looking.","Smells faintly of eucalyptus.","Has a lucky coin they flip before big decisions.","Can't stand silence and fills it.","Owes money to someone frightening.","Is secretly very good at the piano.","Keeps their phone in a ziplock bag.","Has a tattoo they won't explain.","Brings snacks everywhere and shares them.","Won't step on cracks in the pavement.","Is convinced the government reads their mail.","Laughs at their own jokes before the punchline.","Has a limp that comes and goes with the weather.","Remembers every face, forgets every name.","Is a devoted grandparent with photos ready.","Answers questions with questions.","Has a dog-eared paperback in every pocket.","Is always slightly sunburnt.","Can't lie without touching their ear.","Keeps a pressed flower in their wallet.","Gets very quiet when angry.","Has strong opinions about the footy.","Speaks three languages and swears in a fourth.","Is unfailingly kind to waiters.","Never takes off their sunglasses.","Clicks a pen when thinking.","Was a choirboy or choirgirl and still sings in the shower.","Is saving up for something and won't say what.","Has a scar from 'a misunderstanding'.","Mutters prayers under their breath in a pinch.","Hoards hotel soap.","Gives everyone a nickname within five minutes."],
+ spirit:["Speaks only in questions.","Repeats the last word anyone says to it.","Is fascinated by one mundane object and keeps returning to it.","Leaves frost, ash or wet footprints where it lingers.","Counts things compulsively: steps, breaths, coins.","Mimics the voice of someone the PCs know.","Wants a name and will bargain hard for one.","Flinches from a particular colour.","Is bored, and boredom makes it reckless.","Believes it is much older than it is.","Keeps a grudge against another spirit nearby.","Hums a tune no human composed.","Insists on formal titles and proper greetings.","Cannot abide being looked at directly.","Trades only in secrets, never in favours.","Gets distracted by music, laughter or bright lights."],
+ animal:["Hates a particular smell and bolts from it.","Follows one PC everywhere.","Steals shiny things.","Growls at empty corners.","Is old, slow and far wiser than it looks.","Has a torn ear from an old fight.","Goes completely still when spirits are near.","Is terrified of thunder.","Responds to a command in a language no one here speaks.","Brings 'gifts' of dead things.","Is limping from a recent injury.","Is fiercely protective of its young or its territory.","Has unsettlingly human eyes.","Ignores food and stares at the moon.","Is wearing a collar with no tag.","Has clearly been trained by someone."]};
+const qPick=a=>a[Math.floor(Math.random()*a.length)];
+const qKind=t=>/\banimal\b/i.test(t.tags||"")||/^animals?$/i.test(t.group||"")?"animal":t.kind==="spirit"?"spirit":"person";
+const qName=t=>{const k=qKind(t);return k==="animal"?qPick(QANIMAL):k==="spirit"?`${t.name} ${qPick(QEPI)}`:`${qPick(QFIRST)} ${qPick(QLAST)}`};
+const qRand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+// "Ranges in the source: Strength 2–3, Charisma 1–4; Firearms 0–1" and "Essence 22–60 in the source"
+function qRanges(t){const out=[];const txt=t.notes||"";
+ txt.split("\n").forEach(line=>{if(!/ranges?/i.test(line))return;const body=line.replace(/^.*?ranges?[^:]*:/i,"").replace(/\.\s*Set to.*$/i,"");
+  body.split(/[,;]/).forEach(seg=>{const m=seg.trim().match(/^(.+?)\s+(\d+)\s*[–-]\s*(\d+)(?:\s*\(.*\))?(?:\s+dice)?$/);if(m)out.push({n:m[1].trim(),lo:+m[2],hi:+m[3]})})});
+ const e=txt.match(/Essence (\d+)\s*[–-]\s*(\d+)/);if(e)out.push({n:"Essence",lo:+e[1],hi:+e[2]});return out}
+function qRoll(t){const c=normNpc(JSON.parse(JSON.stringify({...t,hist:[]})));c.id=uid();c.generic=false;c.status="active";
+ const ch=new Set();const all=ATTR.flatMap(g=>g[1]);const hit=new Set();
+ qRanges(t).forEach(r=>{const lo=Math.min(r.lo,r.hi),hi=Math.max(r.lo,r.hi),v=qRand(lo,hi),nm=r.n.toLowerCase();
+  const at=all.find(a=>a.toLowerCase()===nm);if(at){if(c.attr[at]!==v)ch.add(at);c.attr[at]=v;hit.add(at);return}
+  if(nm==="willpower"){if(c.wp!==v)ch.add("Willpower");c.wp=v;hit.add("Willpower");return}
+  if(nm==="essence"&&c.spi){if(c.spi.ess!==v)ch.add("Essence");c.spi.ess=c.spi.cur=v;hit.add("Essence");return}
+  if(/^armou?r$/.test(nm)&&c.soak){c.soak.arm=v;if(v!==t.soak?.arm)ch.add("Armour");return}
+  const ab=c.abil.find(a=>a.n.toLowerCase()===nm||a.n.toLowerCase().replace(/\s*\(.*\)$/,"")===nm);if(ab){if(ab.v!==v)ch.add(ab.n);ab.v=v;hit.add(ab.n);return}
+  if(/soak/.test(nm))return;
+  const at2=c.attacks.find(a=>a.n.toLowerCase()===nm);if(at2&&!at2.pa){if(at2.v!==v)ch.add(at2.n);at2.v=v;hit.add(at2.n)}});
+ if(QG.vary&&c.full){const free=all.filter(a=>!hit.has(a)&&c.attr[a]>0);for(let i=0;i<2&&free.length;i++){const a=free.splice(Math.floor(Math.random()*free.length),1)[0];const v=Math.max(1,Math.min(5,c.attr[a]+(Math.random()<.5?-1:1)));if(v!==c.attr[a]){c.attr[a]=v;ch.add(a)}}
+  const fa=c.abil.filter(a=>!hit.has(a.n)&&a.v>0);for(let i=0;i<3&&fa.length;i++){const a=fa.splice(Math.floor(Math.random()*fa.length),1)[0];const v=Math.max(1,Math.min(5,a.v+(Math.random()<.5?-1:1)));if(v!==a.v){a.v=v;ch.add(a.n)}}}
+ if(QG.vary&&c.spi&&!hit.has("Essence")){const v=Math.max(1,Math.round(c.spi.ess*(0.85+Math.random()*.3)));if(v!==c.spi.ess){c.spi.ess=c.spi.cur=v;ch.add("Essence")}}
+ if(c.wp>10)c.wp=10;if(c.spi)c.spi.wil=Math.max(1,c.spi.wil);
+ c.health=c.health.map(()=>0);c.trk.forEach(x=>{if(!x.soak)x.v=Math.min(x.max,Math.max(x.v,0))});
+ c.name=qName(t);c.role=t.name+(t.role&&qKind(t)==="person"?` (${t.role})`:"");c.group="Quick NPCs";c.tags=["quick",t.name].concat((t.tags||"").split(/,\s*/).filter(x=>x&&x!=="generic")).join(", ");
+ c.quirk=qPick(QQ[qKind(t)]);QG.c=c;QG.ch=ch}
+function qFinal(){const c=QG.c,t=npcs.find(n=>n.id===QG.t);const o={...c};o.notes=`Quirk: ${c.quirk}\nRolled from the generic ${t?t.name:"template"}${QG.ch.size?` (changed: ${[...QG.ch].join(", ")})`:""}.\n\n${c.notes||""}`.trim();delete o.quirk;return normNpc(o)}
+function qgTemplates(){return npcs.filter(n=>n.generic).sort((a,b)=>(a.group||"").localeCompare(b.group||"")||(a.name||"").localeCompare(b.name||""))}
+function qgRender(){const T=qgTemplates(),box=$("qgBody");
+ if(!T.length){box.innerHTML=`<p class="hint">The generator rolls new NPCs from your generic NPCs, so load some first: ${$("libPanel")&&!$("libPanel").hidden?"use the Generic NPC library above, or ":""}Load a file with a generic set.</p>`;return}
+ if(!T.some(n=>n.id===QG.t))QG.t=T[0].id;let g=null;
+ const sel=T.map(n=>{const gg=n.group||"Other";const h=(gg!==g?(g!==null?"</optgroup>":"")+`<optgroup label="${esc(gg)}">`:"");g=gg;return h+`<option value="${n.id}" ${n.id===QG.t?"selected":""}>${esc(n.name)}</option>`}).join("")+"</optgroup>";
+ if(!QG.c)qRoll(npcs.find(n=>n.id===QG.t));const c=QG.c,ch=QG.ch,B=k=>ch.has(k)?" class=\"qch\"":"";
+ const attrs=c.full?ATTR.map(([gn,L])=>`<span>${L.map(a=>`<span${B(a)}>${a.slice(0,3)} ${c.attr[a]}</span>`).join(" ")}</span>`).join(" <span class=\"hint\">|</span> "):"";
+ const abil=c.full?c.abil.filter(a=>a.v>0).map(a=>`<span${B(a.n)}>${esc(a.n)} ${a.v}</span>`).join(", "):"";
+ const spi=c.spi?`<div><b>Willpower</b> ${c.spi.wil} · <b>Rage</b> ${c.spi.rage} · <b>Gnosis</b> ${c.spi.gno} · <span${B("Essence")}><b>Essence</b> ${c.spi.ess}</span></div>`:"";
+ const atk=c.attacks.length?`<div><b>Attacks</b> ${c.attacks.map(a=>`<span${B(a.n)}>${esc(a.n)}${a.pa?"":` ${a.v} dice`}</span>`).join(", ")}</div>`:"";
+ box.innerHTML=`<div class="fields"><label>Template<select id="qgT">${sel}</select></label><label class="check" style="align-self:end"><input type="checkbox" id="qgV" ${QG.vary?"checked":""}> Also nudge a few other traits by 1</label></div>
+  <div class="qgCard"><div class="bar" style="flex-wrap:nowrap"><input id="qgN" class="namein" value="${esc(c.name)}" aria-label="Name"><button type="button" data-qg="name" title="New name">New name</button></div>
+  <div class="hint">${esc(c.role)} · ${esc(KIND[c.kind])}</div>
+  <div class="bar" style="flex-wrap:nowrap;align-items:start"><p class="qgQ"><b>Quirk:</b> ${esc(c.quirk)}</p><button type="button" data-qg="quirk">New quirk</button></div>
+  ${c.full?`<div class="qgA">${attrs}</div><div><b>Willpower</b> <span${B("Willpower")}>${c.wp}</span>${c.soak&&c.soak.arm?` · <span${B("Armour")}><b>Armour</b> ${c.soak.arm}</span>`:""}</div><div class="qgAb">${abil||'<span class="hint">No Abilities.</span>'}</div>`:c.spi?"":`<div><b>Willpower</b> ${c.wp}</div>`}${spi}${atk}
+  <p class="hint">${ch.size?`Rolled: ${esc([...ch].join(", "))}. Changed traits are highlighted.`:"Nothing in this template has a range, so it matches the template."}</p></div>
+  <div class="bar"><button type="button" data-qg="roll">Roll again</button><button type="button" class="primary" data-qg="open">Save and open</button><button type="button" data-qg="save">Save and roll another</button></div>`}
+function qgShow(o){$("qgP").hidden=!o;if(o){QG.c=null;qgRender();$("qgP").scrollIntoView({block:"nearest"})}}
+$("qgB").addEventListener("click",()=>qgShow($("qgP").hidden));
+$("qgX").addEventListener("click",()=>qgShow(false));
+$("qgP").addEventListener("change",e=>{if(e.target.id==="qgT"){QG.t=e.target.value;QG.c=null;qgRender()}if(e.target.id==="qgV"){QG.vary=e.target.checked;QG.c=null;qgRender()}});
+$("qgP").addEventListener("input",e=>{if(e.target.id==="qgN"&&QG.c)QG.c.name=e.target.value});
+$("qgP").addEventListener("click",e=>{const b=e.target.closest("[data-qg]");if(!b||!QG.c)return;const k=b.dataset.qg,t=npcs.find(n=>n.id===QG.t);
+ if(k==="name"){QG.c.name=qName(t);qgRender();return}if(k==="quirk"){QG.c.quirk=qPick(QQ[qKind(t)]);qgRender();return}
+ if(k==="roll"){qRoll(t);qgRender();return}
+ const n=qFinal();npcs.push(n);$("msg").textContent=`${n.name} saved to the Vault under Quick NPCs.`;
+ if(k==="open"){cur=n.id;scur=null;C=null;qgShow(false);render();return}qRoll(t);render();qgRender()});
+
+// ---------- Initiative tracker (pop-in on the Combat Tracker)
+let INI={round:1,turn:null,v:{},pcs:[],open:false,min:false,reroll:true};
+try{const v=JSON.parse(localStorage.getItem(KEY+"-ini"));if(v&&typeof v==="object")INI=Object.assign(INI,v)}catch(e){}
+const iniSave=()=>{try{localStorage.setItem(KEY+"-ini",JSON.stringify(INI))}catch(e){}};
+// base Initiative from the sheet: Dexterity + Wits (+ Celerity for vampires, + Gifts for shapeshifters); spirits use Willpower, or Dexterity + Gnosis in a body
+function iniBase(n){if(!n)return null;if(n.spi)return spBody(n)?n.spi.mat.dex+n.spi.gno:n.spi.wil;
+ if(n.full){const a=n.attr;return a.Dexterity+a.Wits+(isFera(n)?fInit(n):0)+(n.vamp?vDisc(n,"Celerity"):0)}
+ const p=n.pools.find(r=>/initiative/i.test(r.n));return p?p.v:null}
+const iniWhy=n=>!n?"":n.spi?(spBody(n)?"Dexterity + Gnosis":"Willpower"):n.full?`Dexterity + Wits${isFera(n)&&fInit(n)?` + ${fInit(n)} Gifts`:""}${n.vamp&&vDisc(n,"Celerity")?` + Celerity ${vDisc(n,"Celerity")}`:""}`:"pool";
+function iniRows(){const rows=FIGHT.map(f=>{const n=cbNpc(f),h=cbHealth(f),pen=h?woundPen({health:h,nopain:n&&n.nopain}):0;return {k:f.k,name:f.own?f.label:(n.name||"Unnamed NPC"),base:iniBase(n),why:iniWhy(n),pen,down:pen===null,pc:false}})
+  .concat(INI.pcs.map(p=>({k:p.k,name:p.name,base:null,why:"PC",pen:0,down:false,pc:true})));
+ rows.forEach(r=>{const v=INI.v[r.k];r.tot=v?v.tot:null;r.die=v?v.die:null});
+ return rows.sort((a,b)=>(b.tot??-99)-(a.tot??-99)||(b.base??-99)-(a.base??-99)||a.name.localeCompare(b.name))}
+function iniRollOne(r){if(r.pc||r.base==null)return;const die=d10(1)[0];INI.v[r.k]={die,tot:r.base+die+(r.pen&&r.pen<0?r.pen:0)}}
+function iniRollAll(keepPcs){iniRows().forEach(r=>{if(!r.pc)iniRollOne(r)});const L=iniRows().filter(r=>r.tot!=null&&!r.down);INI.turn=L.length?L[0].k:null;iniSave();iniRender();renderCombat()}
+function iniStep(d){const L=iniRows().filter(r=>r.tot!=null&&!r.down);if(!L.length)return;let i=L.findIndex(r=>r.k===INI.turn);i+=d;
+ if(i>=L.length){INI.round++;if(INI.reroll){INI.v=Object.fromEntries(Object.entries(INI.v).filter(([k])=>INI.pcs.some(p=>p.k===k)));iniRollAll();$("iniMsg").textContent=`Round ${INI.round}: everyone rolled again. Update the PCs' numbers.`;return}i=0;$("iniMsg").textContent=`Round ${INI.round}.`}
+ else $("iniMsg").textContent="";if(i<0)i=0;INI.turn=L[i].k;iniSave();iniRender();renderCombat()}
+function iniRender(){const p=$("iniP");if(!p)return;p.hidden=!INI.open;$("combatView").classList.toggle("iniOn",INI.open&&!INI.min);$("iniB").setAttribute("aria-pressed",String(INI.open));if(!INI.open)return;p.classList.toggle("min",INI.min);
+ const L=iniRows(),now=L.find(r=>r.k===INI.turn);$("iniHead").innerHTML=`<b>Initiative</b> <span class="hint">Round ${INI.round}${now?` · ${esc(now.name)}`:""}</span>`;$("iniMin").textContent=INI.min?"Show":"Hide";
+ if(INI.min)return;
+ $("iniList").innerHTML=L.length?L.map(r=>`<li class="${r.k===INI.turn?"now":""}${r.down?" down":""}" data-ik="${r.k}"><span class="mk" aria-hidden="true">${r.k===INI.turn?"▶":""}</span><span class="nm">${esc(r.name)}<small>${r.pc?"PC":r.base==null?"no Initiative on the sheet: type it":`${r.base} ${esc(r.why)}${r.die?` + d10 ${r.die}`:""}${r.pen&&r.pen<0&&r.tot!=null?` ${r.pen} wounds`:""}`}${r.down?" · down":""}</small></span><input type="number" inputmode="numeric" value="${r.tot??""}" aria-label="${esc(r.name)} initiative" data-iv>${!r.pc&&r.base!=null?`<button type="button" data-ir title="Roll for ${esc(r.name)}">🎲</button>`:""}${r.pc?`<button type="button" data-ix title="Remove ${esc(r.name)}">×</button>`:""}</li>`).join(""):`<li class="hint">Add NPCs to the fight, or a PC below.</li>`;
+ $("iniRe").checked=INI.reroll}
+$("iniB").addEventListener("click",()=>{INI.open=!INI.open;INI.min=false;iniSave();iniRender()});
+$("iniMin").addEventListener("click",()=>{INI.min=!INI.min;iniSave();iniRender()});
+$("iniX").addEventListener("click",()=>{INI.open=false;iniSave();iniRender()});
+$("iniRoll").addEventListener("click",()=>{INI.v=Object.fromEntries(Object.entries(INI.v).filter(([k])=>INI.pcs.some(p=>p.k===k)));iniRollAll();$("iniMsg").textContent="Rolled for every NPC. Type the PCs' numbers."});
+$("iniNext").addEventListener("click",()=>iniStep(1));$("iniPrev").addEventListener("click",()=>iniStep(-1));
+$("iniNew").addEventListener("click",()=>{INI.round++;if(INI.reroll){INI.v=Object.fromEntries(Object.entries(INI.v).filter(([k])=>INI.pcs.some(p=>p.k===k)));iniRollAll()}else{const L=iniRows().filter(r=>r.tot!=null&&!r.down);INI.turn=L.length?L[0].k:null;iniSave();iniRender();renderCombat()}$("iniMsg").textContent=`Round ${INI.round}.`});
+armed($("iniReset"),"Reset",()=>{INI.round=1;INI.turn=null;INI.v={};iniSave();iniRender();renderCombat();$("iniMsg").textContent="Initiative cleared. PCs stay listed."});
+$("iniRe").addEventListener("change",e=>{INI.reroll=e.target.checked;iniSave()});
+$("iniAddGo").addEventListener("click",()=>{const nm=$("iniPc").value.trim();if(!nm)return;const k="pc-"+uid();INI.pcs.push({k,name:nm});const v=parseInt($("iniPcV").value);if(!isNaN(v))INI.v[k]={die:null,tot:v};$("iniPc").value="";$("iniPcV").value="";iniSave();iniRender();$("iniPc").focus()});
+$("iniPc").addEventListener("keydown",e=>{if(e.key==="Enter")$("iniAddGo").click()});$("iniPcV").addEventListener("keydown",e=>{if(e.key==="Enter")$("iniAddGo").click()});
+$("iniList").addEventListener("change",e=>{if(!e.target.matches("[data-iv]"))return;const k=e.target.closest("[data-ik]").dataset.ik,v=parseInt(e.target.value);if(isNaN(v))delete INI.v[k];else INI.v[k]={die:null,tot:v};if(!INI.turn){const L=iniRows().filter(r=>r.tot!=null&&!r.down);INI.turn=L.length?L[0].k:null}iniSave();iniRender();renderCombat()});
+$("iniList").addEventListener("click",e=>{const li=e.target.closest("[data-ik]");if(!li)return;const k=li.dataset.ik;
+ if(e.target.closest("[data-ir]")){const r=iniRows().find(x=>x.k===k);if(r)iniRollOne(r);iniSave();iniRender();return}
+ if(e.target.closest("[data-ix]")){INI.pcs=INI.pcs.filter(p=>p.k!==k);delete INI.v[k];if(INI.turn===k)INI.turn=null;iniSave();iniRender();return}
+ if(e.target.closest(".nm")){INI.turn=k;iniSave();iniRender();renderCombat()}});
+{const _rc=renderCombat;renderCombat=function(){_rc();const keys=new Set(FIGHT.map(f=>f.k).concat(INI.pcs.map(p=>p.k)));let dirty=false;Object.keys(INI.v).forEach(k=>{if(!keys.has(k)){delete INI.v[k];dirty=true}});if(INI.turn&&!keys.has(INI.turn)){INI.turn=null;dirty=true}if(dirty)iniSave();
+ FIGHT.forEach(f=>{const card=$("cbGrid").querySelector(`[data-k="${f.k}"]`);if(!card)return;card.classList.toggle("turn",f.k===INI.turn);const v=INI.v[f.k];if(v){const t=card.querySelector(".top .bar");if(t)t.insertAdjacentHTML("afterbegin",`<span class="chip">Init ${v.tot}</span>`)}});iniRender()}}
+iniRender();
+
+// ================= Chronicle Keeper =================
+const CKT={char:{n:"Characters",one:"Character",dir:"Characters",st:["Active","Ally","Enemy","Missing","Dead","Unknown"]},
+ place:{n:"Places",one:"Place",dir:"Places",st:["Active","Visited","Unvisited","Destroyed"],f:[["gauntlet","Gauntlet"],["resonance","Resonance"],["node","Node"]]},
+ faction:{n:"Factions",one:"Faction",dir:"Factions",st:["Active","Allied","Hostile","Neutral","Gone"]},
+ thread:{n:"Threads and hooks",one:"Thread",dir:"Threads",st:["Open","Active","Resolved","Abandoned"]},
+ session:{n:"Sessions",one:"Session",dir:"Sessions",st:["Played","Planned"],f:[["session","Session number"],["date","Date"]]},
+ item:{n:"Items and Wonders",one:"Item",dir:"Items",st:["Active","Lost","Destroyed"],f:[["rank","Rank"],["owner","Owner"]]},
+ lore:{n:"Lore",one:"Lore",dir:"Lore",st:["Canon","Rumour","Secret"]}};
+const CKK=Object.keys(CKT);
+const CKKEY=KEY+"-ck";
+let CK={entries:[],done:[]},ckCur=null,ckTab="entries",ckType="",ckQ="",ckEdit=false,ckPrevEntry=null,CKSAMPLE=null;
+try{const v=JSON.parse(localStorage.getItem(CKKEY));if(v&&Array.isArray(v.entries))CK={entries:v.entries.map(ckNorm).filter(Boolean),done:Array.isArray(v.done)?v.done:[]};ckCur=v&&v.cur||null}catch(e){}
+function ckNorm(o){if(!o||typeof o!=="object")return null;const fm=o.fm&&typeof o.fm==="object"&&!Array.isArray(o.fm)?o.fm:{};
+ return {id:str(o.id)||uid(),type:CKT[o.type]?o.type:"lore",title:str(o.title).trim()||"Untitled",status:str(o.status),tags:(Array.isArray(o.tags)?o.tags:str(o.tags).split(",")).map(t=>str(t).trim().replace(/^#/,"")).filter(Boolean),
+  aliases:(Array.isArray(o.aliases)?o.aliases:[]).map(str).filter(Boolean),body:str(o.body),fm,npc:str(o.npc),path:str(o.path),upd:+o.upd||Date.now(),created:+o.created||+o.upd||Date.now(),_ck:true}}
+const ckE=id=>CK.entries.find(e=>e.id===id);
+let ckSaveT=null;
+function ckSave(e){if(e){e.upd=Date.now();ckDirty.add(e.id);ckFdirty.add(e.id)}
+ try{localStorage.setItem(CKKEY,JSON.stringify({entries:CK.entries,done:CK.done,cur:ckCur}))}catch(x){$("ckSync").textContent="Browser storage is full";$("ckSync").className="chip bad"}
+ ckIndex();clearTimeout(ckSaveT);ckSaveT=setTimeout(()=>{ckFlush();ckFflush()},700);ckHome()}
+// ---- titles, links, backlinks
+let CKIDX=new Map();
+const ckKey=s=>str(s).split("#")[0].split("/").pop().replace(/\.md$/i,"").trim().toLowerCase();
+function ckIndex(){CKIDX=new Map();CK.entries.forEach(e=>{[e.title,...e.aliases].forEach(t=>{const k=ckKey(t);if(k&&!CKIDX.has(k))CKIDX.set(k,e.id)})})}
+const ckLinksIn=t=>[...str(t).matchAll(/!?\[\[([^\]|#]*)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]/g)].map(m=>m[1]);
+function ckOut(e){const s=new Set();[e.body,JSON.stringify(e.fm)].forEach(t=>ckLinksIn(t).forEach(l=>{const id=CKIDX.get(ckKey(l));if(id&&id!==e.id)s.add(id)}));return s}
+const ckBack=e=>CK.entries.filter(o=>o.id!==e.id&&ckOut(o).has(e.id));
+// ---- Markdown
+function ckInline(t){let s=esc(t);const codes=[];s=s.replace(/`([^`]+)`/g,(m,c)=>{codes.push(c);return `\u0000${codes.length-1}\u0000`});
+ s=s.replace(/!?\[\[([^\]|#]*)(#[^\]|]*)?(?:\|([^\]]*))?\]\]/g,(m,tg,h,al)=>{const id=CKIDX.get(ckKey(tg));const lbl=al||(tg.split("/").pop()+(h&&!tg?h.slice(1):""))||tg;
+  return id?`<a href="#" class="ckl" data-ckid="${id}">${lbl}</a>`:`<a href="#" class="ckl miss" data-cknew="${esc(tg.split("/").pop())}" title="No entry yet: click to make one">${lbl}</a>`});
+ s=s.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+ s=s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g,"$1<i>$2</i>").replace(/(^|\W)_(?!\s)(.+?)_(?!\w)/g,"$1<i>$2</i>")
+  .replace(/~~(.+?)~~/g,"<s>$1</s>").replace(/==(.+?)==/g,"<mark>$1</mark>").replace(/&lt;br\s*\/?&gt;/g,"<br>");
+ return s.replace(/\u0000(\d+)\u0000/g,(m,i)=>`<code>${codes[+i]}</code>`)}
+function ckMd(src){const L=str(src).replace(/\r/g,"").split("\n");let h="",i=0;
+ const para=[];const flush=()=>{if(para.length){h+=`<p>${para.map(ckInline).join("<br>")}</p>`;para.length=0}};
+ while(i<L.length){const l=L[i];
+  if(/^```/.test(l)){flush();const b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;h+=`<pre><code>${esc(b.join("\n"))}</code></pre>`;continue}
+  let m=l.match(/^(#{1,6})\s+(.*)$/);if(m){flush();const n=Math.min(6,m[1].length+1);h+=`<h${n}>${ckInline(m[2])}</h${n}>`;i++;continue}
+  if(/^\s*(---|\*\*\*|___)\s*$/.test(l)){flush();h+="<hr>";i++;continue}
+  if(/^\s*>/.test(l)){flush();const b=[];while(i<L.length&&/^\s*>/.test(L[i])&&!(b.length&&/^\s*>\s*\[!/.test(L[i])))b.push(L[i++].replace(/^\s*>\s?/,""));
+   const c=b[0].match(/^\[!(\w+)\][-+]?\s*(.*)$/);if(c){h+=`<div class="ckco ckco-${esc(c[1].toLowerCase())}"><div class="ckcot"><span>${esc(c[1])}</span>${c[2]?" "+ckInline(c[2]):""}</div>${ckMd(b.slice(1).join("\n"))}</div>`}else h+=`<blockquote>${ckMd(b.join("\n"))}</blockquote>`;continue}
+  if(/^\s*\|.*\|\s*$/.test(l)&&i+1<L.length&&/^\s*\|?\s*:?-{2,}/.test(L[i+1])){flush();const row=r=>r.trim().replace(/^\||\|$/g,"").split("|").map(x=>x.trim());
+   const hd=row(l);i+=2;const rs=[];while(i<L.length&&/^\s*\|/.test(L[i]))rs.push(row(L[i++]));
+   h+=`<div class="cktw"><table><thead><tr>${hd.map(x=>`<th>${ckInline(x)}</th>`).join("")}</tr></thead><tbody>${rs.map(r=>`<tr>${r.map(x=>`<td>${ckInline(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;continue}
+  if(/^\s*([-*+]|\d+[.)])\s+/.test(l)){flush();let out="";while(i<L.length&&/^\s*([-*+]|\d+[.)])\s+/.test(L[i])){const mm=L[i].match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);const d=Math.min(4,Math.floor(mm[1].replace(/\t/g,"  ").length/2));
+    const tk=mm[3].match(/^\[( |x)\]\s*(.*)$/i);out+=`<li style="margin-left:${d*1.2}em"${/\d/.test(mm[2])?' class="ol"':""}>${tk?`<span class="cktk">${tk[1].trim()?"☑":"☐"}</span> `+ckInline(tk[2]):ckInline(mm[3])}</li>`;i++;
+    while(i<L.length&&/^\s{2,}\S/.test(L[i])&&!/^\s*([-*+]|\d+[.)])\s+/.test(L[i]))out=out.replace(/<\/li>$/,"<br>"+ckInline(L[i++].trim())+"</li>")}
+   h+=`<ul>${out}</ul>`;continue}
+  if(!l.trim()){flush();i++;continue}
+  para.push(l);i++}
+ flush();return h}
+// ---- Frontmatter
+function ckYamlVal(v){v=v.trim();if(/^\[.*\]$/.test(v)&&!/^\[\[/.test(v))return v.slice(1,-1).split(",").map(x=>x.trim().replace(/^["']|["']$/g,"")).filter(Boolean);return v.replace(/^["'](.*)["']$/,"$1")}
+function ckFront(text){const t=str(text).replace(/^﻿/,"");const m=t.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);if(!m)return {fm:{},body:t};
+ const fm={};let k=null;m[1].split(/\r?\n/).forEach(l=>{const li=l.match(/^\s+-\s*(.*)$/);if(li&&k){if(!Array.isArray(fm[k]))fm[k]=fm[k]?[fm[k]]:[];fm[k].push(ckYamlVal(li[1]));return}
+  const kv=l.match(/^([A-Za-z0-9_\- ]+):\s*(.*)$/);if(kv){k=kv[1].trim();fm[k]=kv[2].trim()===""?"":ckYamlVal(kv[2])}});
+ return {fm,body:t.slice(m[0].length)}}
+const ckY=v=>{const s=str(v);return /^[\w .,'()\/+-]*$/.test(s)&&!/^\s|\s$|^[-?:,\[\]{}#&*!|>'"%@`]/.test(s)&&s!==""?s:JSON.stringify(s)};
+function ckToMd(e){const fm={id:e.id,type:e.type,title:e.title,status:e.status,tags:e.tags,aliases:e.aliases,npc:e.npc,created:new Date(e.created).toISOString(),updated:new Date(e.upd).toISOString(),...e.fm};
+ let y="---\n";Object.entries(fm).forEach(([k,v])=>{if(v==null||v===""||(Array.isArray(v)&&!v.length))return;if(Array.isArray(v))y+=`${k}:\n${v.map(x=>`  - ${ckY(x)}`).join("\n")}\n`;else if(typeof v==="object")y+=`${k}: ${JSON.stringify(v)}\n`;else y+=`${k}: ${ckY(v)}\n`});
+ return y+"---\n"+e.body.replace(/^\n+/,"")}
+const CKSKIP=new Set(["id","type","title","status","tags","tag","aliases","alias","npc","created","updated","upd"]);
+function ckTypeOf(fm,path){const t=str(Array.isArray(fm.type)?fm.type[0]:fm.type).toLowerCase(),tags=(Array.isArray(fm.tags)?fm.tags:str(fm.tags).split(",")).join(" ").toLowerCase(),p=str(path).toLowerCase();
+ if(CKT[t])return t;
+ const by=s=>/\b(npc|npcs|character|characters|pc|pcs|person|people|cast)\b/.test(s)?"char":/\b(session|sessions|session-log)\b/.test(s)?"session":/\b(faction|factions|organisation|organization|group|tradition|convention|cabal)\b/.test(s)?"faction":/\b(thread|threads|hook|hooks|quest|quests|plot|plots|mystery|side quest)\b/.test(s)?"thread":/\b(item|items|wonder|wonders|talisman|artifact|artefact|fetish|gear)\b/.test(s)?"item":/\b(place|places|location|locations|locale|node|nodes|realm|realms|site|venue)\b/.test(s)?"place":"";
+ return by(t)||by(p.split("/").slice(0,-1).join(" "))||by(tags)||"lore"}
+function ckFromMd(text,path){const {fm,body}=ckFront(text);const name=str(path).split("/").pop().replace(/\.md$/i,"");
+ const tags=(Array.isArray(fm.tags)?fm.tags:Array.isArray(fm.tag)?fm.tag:str(fm.tags||fm.tag).split(",")).map(x=>str(x).trim()).filter(Boolean);
+ const ex={};Object.keys(fm).forEach(k=>{if(!CKSKIP.has(k))ex[k]=fm[k]});
+ const up=Date.parse(fm.updated||"")||0,cr=Date.parse(fm.created||"")||up;
+ const e=ckNorm({id:str(fm.id)&&/^[\w-]{4,40}$/.test(str(fm.id))?str(fm.id):"",type:ckTypeOf(fm,path),title:str(fm.title||name),status:str(fm.status),tags,aliases:Array.isArray(fm.aliases)?fm.aliases:fm.aliases?[fm.aliases]:[],body,fm:ex,npc:str(fm.npc),path,upd:up||Date.now(),created:cr||Date.now()});
+ if(!e.status)e.status=CKT[e.type].st[0];
+ if(e.type==="session"&&!e.fm.session){const m=e.title.match(/session\s*(\d+)/i);if(m)e.fm.session=m[1]}
+ if(e.type==="char"&&!e.npc){const n=npcs.find(n=>!n.generic&&(n.name||"").trim().toLowerCase()===e.title.toLowerCase());if(n)e.npc=n.id}
+ e._fresh=!fm.id;return e}
+// merge: newest wins; an import with no id matches by title (and type)
+function ckMerge(list,how){let add=0,up=0;list.forEach(r=>{let l=ckE(r.id);
+  if(!l&&r._fresh){l=CK.entries.find(e=>e.title.toLowerCase()===r.title.toLowerCase()&&(e.type===r.type||how==="md"))}
+  delete r._fresh;
+  if(!l){CK.entries.push(r);ckDirty.add(r.id);ckFdirty.add(r.id);add++;return}
+  if(how==="md"||(r.upd||0)>(l.upd||0)){const keep=l.id;Object.assign(l,r,{id:keep,npc:r.npc||l.npc,created:Math.min(l.created,r.created||l.created),upd:how==="md"?Date.now():r.upd});ckDirty.add(keep);ckFdirty.add(keep);up++}});
+ ckSave();return {add,up}}
+// ---- rendering
+function ckHome(){const el=$("homeChron");if(el){const n=CK.entries.length,o=CK.entries.filter(e=>e.type==="thread"&&/open|active/i.test(e.status)).length;el.textContent=n?`${pl(n,"entry","entries")}${o?` · ${pl(o,"open thread")}`:""}`:"Nothing yet: import your Obsidian notes"}}
+function ckRender(){if(VIEW!=="chronicle")return;ckIndex();
+ document.querySelectorAll("#ckTabs [data-ckt]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ckt===ckTab)));
+ $("ckEntries").hidden=ckTab!=="entries";$("ckGaps").hidden=ckTab!=="gaps";$("ckSess").hidden=ckTab!=="sessions";$("ckAi").hidden=ckTab!=="ai";$("ckStore").hidden=ckTab!=="store";
+ const g=ckGaps().filter(x=>!CK.done.includes(x.key)).length;$("ckGapN").textContent=g?`(${g})`:"";
+ if(ckTab==="entries"){ckRenderList();ckRenderMain()}else if(ckTab==="gaps")ckRenderGaps();else if(ckTab==="sessions")ckRenderSess();else if(ckTab==="store")ckRenderStore()}
+function ckMatch(e,q){return !q||[e.title,e.tags.join(" "),e.aliases.join(" "),e.status,e.body].join(" ").toLowerCase().includes(q)}
+function ckRenderList(){const q=ckQ.trim().toLowerCase();
+ const cnt=t=>CK.entries.filter(e=>(!t||e.type===t)&&ckMatch(e,q)).length;
+ $("ckTypes").innerHTML=[["","All"],...CKK.map(k=>[k,CKT[k].n])].map(([k,n])=>`<button type="button" data-ckty="${k}" aria-pressed="${ckType===k}">${esc(n)} <span>${cnt(k)}</span></button>`).join("");
+ const L=CK.entries.filter(e=>(!ckType||e.type===ckType)&&ckMatch(e,q)).sort((a,b)=>a.type===b.type?(a.type==="session"?(+b.fm.session||0)-(+a.fm.session||0)||b.created-a.created:a.title.localeCompare(b.title)):CKK.indexOf(a.type)-CKK.indexOf(b.type));
+ let last=null;$("ckList").innerHTML=L.length?L.map(e=>{const hd=!ckType&&e.type!==last?`<div class="ckLh">${esc(CKT[e.type].n)}</div>`:"";last=e.type;
+  return hd+`<button type="button" class="ckLi${e.id===ckCur?" on":""}" data-ckid="${e.id}"><b>${esc(e.title)}</b><span>${esc([e.status,...e.tags.slice(0,3)].filter(Boolean).join(" · "))}</span></button>`}).join(""):`<p class="hint">${CK.entries.length?"Nothing matches.":"No entries yet. Press New entry, or import your Obsidian notes under Import and storage."}</p>`}
+function ckNpcCard(n){if(!n)return "";const a=n.attr||{};return `<div class="ckNpc"><div><b>${esc(n.name)}</b> <span class="hint">${esc([KIND[n.kind],n.role].filter(Boolean).join(" · "))}</span></div>
+ <div class="hint">${n.full?`Str ${a.Strength} Dex ${a.Dexterity} Sta ${a.Stamina} · Cha ${a.Charisma} Man ${a.Manipulation} App ${a.Appearance} · Per ${a.Perception} Int ${a.Intelligence} Wits ${a.Wits} · `:""}Willpower ${n.wp}${n.magick?` · Arete ${n.m.arete}`:""}${iniBase(n)!=null?` · Initiative ${iniBase(n)} + 1d10`:""}</div>
+ <div class="bar"><button type="button" data-ckvault="${n.id}">Open in the NPC Vault</button></div></div>`}
+let ckOrig=null;
+function ckRenderMain(){const e=ckE(ckCur),box=$("ckMain");if(e&&ckEdit&&(!ckOrig||ckOrig.id!==e.id))ckOrig={id:e.id,t:e.title};
+ if(!e){box.innerHTML=`<div class="empty">${CK.entries.length?"Pick an entry on the left.":"Start your chronicle: press New entry, or bring in your Obsidian vault under Import and storage."}</div>`;return}
+ const T=CKT[e.type];
+ if(ckEdit){const vs=npcs.filter(n=>!n.generic).sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+  box.innerHTML=`<div class="bar" style="justify-content:space-between"><input id="ckTitle" class="namein" value="${esc(e.title)}" aria-label="Title" style="flex:1;min-width:0"><button type="button" class="primary" id="ckDone">Done</button></div>
+  <div class="fields"><label>Type<select id="ckTy">${CKK.map(k=>`<option value="${k}" ${k===e.type?"selected":""}>${CKT[k].one}</option>`).join("")}</select></label>
+   <label>Status<input id="ckSt" list="ckStL" value="${esc(e.status)}"><datalist id="ckStL">${T.st.map(s=>`<option>${s}</option>`).join("")}</datalist></label>
+   <label>Tags<input id="ckTags" value="${esc(e.tags.join(", "))}" placeholder="comma separated"></label>
+   <label>Also known as<input id="ckAl" value="${esc(e.aliases.join(", "))}" placeholder="other names, comma separated"></label>
+   ${(T.f||[]).map(([k,n])=>`<label>${n}<input data-ckf="${k}" value="${esc(e.fm[k]??"")}"></label>`).join("")}
+   ${e.type==="char"?`<label>NPC Vault sheet<select id="ckNpcSel"><option value="">Not linked</option>${vs.map(n=>`<option value="${n.id}" ${n.id===e.npc?"selected":""}>${esc(n.name||"Unnamed NPC")}</option>`).join("")}</select></label>`:""}</div>
+  ${e.type==="char"&&!e.npc?`<div class="bar"><button type="button" id="ckMkNpc">Make a Vault sheet for ${esc(e.title)}</button></div>`:""}
+  <label>Notes (Markdown: [[Links]], > [!gap] callouts, tables)<textarea id="ckBody" rows="22" spellcheck="true">${esc(e.body)}</textarea></label>
+  <div class="bar" style="justify-content:space-between"><span class="hint">Saved as you type.</span><button type="button" class="danger" id="ckDel">Delete entry</button></div>`;
+  armed($("ckDel"),"Delete entry",()=>{CK.entries=CK.entries.filter(x=>x!==e);ckGone.add(e.id);ckFgoneAdd(e.id);ckCur=null;ckEdit=false;ckSave();ckRender()});return}
+ const out=[...ckOut(e)].map(ckE).filter(Boolean),back=ckBack(e);const fmv=Object.entries(e.fm).filter(([k,v])=>v!==""&&v!=null&&!(Array.isArray(v)&&!v.length));
+ const chips=l=>l.map(o=>`<a href="#" class="ckl chip" data-ckid="${o.id}">${esc(o.title)}</a>`).join(" ");
+ box.innerHTML=`<div class="bar" style="justify-content:space-between;align-items:start"><div><h2 class="ckH">${esc(e.title)}</h2><div class="hint">${esc(T.one)}${e.status?` · ${esc(e.status)}`:""}${e.aliases.length?` · also ${esc(e.aliases.join(", "))}`:""}</div>
+   ${e.tags.length?`<div class="ckTagRow">${e.tags.map(t=>`<button type="button" class="chip" data-cktag="${esc(t)}">#${esc(t)}</button>`).join("")}</div>`:""}</div><button type="button" id="ckEditB">Edit</button></div>
+  ${e.type==="char"?ckNpcCard(npcs.find(n=>n.id===e.npc)):""}
+  ${fmv.length?`<dl class="ckFm">${fmv.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${Array.isArray(v)?v.map(x=>ckInline(str(x))).join(", "):ckInline(typeof v==="object"?JSON.stringify(v):str(v))}</dd>`).join("")}</dl>`:""}
+  <div class="md">${ckMd(e.body)||'<p class="hint">No notes yet. Press Edit.</p>'}</div>
+  ${out.length||back.length?`<div class="ckLinks">${out.length?`<div><b>Links to</b> ${chips(out)}</div>`:""}${back.length?`<div><b>Linked from</b> ${chips(back)}</div>`:""}</div>`:""}`}
+function ckOpen(id,edit){ckCur=id;ckEdit=!!edit;ckTab="entries";const e=ckE(id);if(e&&ckType&&e.type!==ckType)ckType="";ckSave();ckRender();$("ckMain").scrollIntoView({block:"nearest"})}
+function ckNewEntry(type,title){const e=ckNorm({type:type||ckType||"lore",title:title||"",status:CKT[type||ckType||"lore"].st[0]});if(!title)e.title=`New ${CKT[e.type].one.toLowerCase()}`;
+ if(e.type==="session"){const n=1+Math.max(0,...CK.entries.filter(x=>x.type==="session").map(x=>+x.fm.session||0));e.fm.session=String(n);e.fm.date=new Date().toISOString().slice(0,10);e.title=`Session ${n}`;e.status="Planned";
+  e.body="## Summary\n\n\n## What happened\n- \n\n## Who turned up\n- \n\n## Loose ends\n- \n"}
+ CK.entries.push(e);ckDirty.add(e.id);ckFdirty.add(e.id);ckOpen(e.id,true);setTimeout(()=>{const t=$("ckTitle");if(t){t.focus();t.select()}},30);return e}
+// ---- gaps
+function ckGapScan(text){const out=[],L=str(text).replace(/\r/g,"").split("\n");let sec=0;
+ for(let i=0;i<L.length;i++){const l=L[i];
+  const c=l.match(/^\s*>\s*\[!(gap|question|unknown|todo)\][-+]?\s*(.*)$/i);if(c){let t=c[2].trim();let j=i+1;while(j<L.length&&/^\s*>/.test(L[j])&&!/^\s*>\s*\[!/.test(L[j])){const x=L[j].replace(/^\s*>\s?/,"").trim();if(x)t+=(t?" ":"")+x;j++}if(t)out.push(t);i=j-1;continue}
+  const h=l.match(/^(#{1,6})\s+(.*)$/);if(h){sec=/\b(gaps?|open questions?|unanswered|unresolved|unknowns?|to decide|questions)\b/i.test(h[2])?h[1].length:0;continue}
+  if(sec){const li=l.match(/^\s*(?:[-*+]|\d+[.)])\s+(.*)$/);if(li&&li[1].trim()){out.push(li[1].trim());continue}if(l.trim()&&!/^\s*>/.test(l))out.push(l.trim());continue}
+  const g=l.match(/^\s*(?:[-*+]\s*)?(?:\*\*)?GAPS?(?:\*\*)?\s*[:\-–]\s*(.+)$/);if(g){g[1].split(/;\s*/).map(x=>x.trim()).filter(Boolean).forEach(x=>out.push(x));continue}
+  if(/\bTBD\b/.test(l))out.push(l.replace(/^\s*(?:[-*+]|>)\s*/,"").trim())}
+ return out.map(t=>t.replace(/\*\*/g,"").slice(0,400))}
+const ckHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+function ckGaps(){const out=[];CK.entries.forEach(e=>ckGapScan(e.body).forEach(t=>out.push({key:"e"+ckHash(e.id+"|"+t),kind:"e",id:e.id,from:e.title,type:CKT[e.type].one,t})));
+ npcs.filter(n=>!n.generic).forEach(n=>[n.notes,n.secrets].forEach(x=>ckGapScan(x).forEach(t=>out.push({key:"n"+ckHash(n.id+"|"+t),kind:"n",id:n.id,from:n.name||"Unnamed NPC",type:"NPC Vault",t}))));return out}
+function ckRenderGaps(){const all=ckGaps(),show=$("ckGapDone").checked;const L=all.filter(g=>show||!CK.done.includes(g.key));const by={};L.forEach(g=>{(by[g.kind+g.id]=by[g.kind+g.id]||[]).push(g)});
+ $("ckGapList").innerHTML=L.length?Object.values(by).map(gs=>`<div class="ckGapG"><div class="bar" style="justify-content:space-between"><b>${esc(gs[0].from)} <span class="hint">${esc(gs[0].type)}</span></b><button type="button" ${gs[0].kind==="e"?`data-ckid="${gs[0].id}"`:`data-ckvault="${gs[0].id}"`}>Open</button></div>
+  <ul>${gs.map(g=>`<li class="${CK.done.includes(g.key)?"done":""}"><label class="check"><input type="checkbox" data-ckgap="${g.key}" ${CK.done.includes(g.key)?"checked":""}> ${ckInline(g.t)}</label></li>`).join("")}</ul></div>`).join(""):`<p class="hint">${all.length?"Every gap is answered.":"No gaps found. Mark one in any entry with a line like > [!gap] Who hired the thug?"}</p>`}
+// ---- sessions
+const ckSessions=()=>CK.entries.filter(e=>e.type==="session").sort((a,b)=>(+a.fm.session||0)-(+b.fm.session||0)||str(a.fm.date).localeCompare(str(b.fm.date))||a.created-b.created);
+function ckSection(body,re){const L=str(body).replace(/\r/g,"").split("\n");let on=0,out=[];for(const l of L){const h=l.match(/^(#{1,6})\s+(.*)$/);if(h){if(on&&h[1].length<=on)break;if(!on&&re.test(h[2])){on=h[1].length;continue}}else if(on)out.push(l)}return out.join("\n").trim()}
+const ckPlain=t=>str(t).replace(/!?\[\[([^\]|#]*)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g,(m,a,b)=>b||a.split("/").pop()).replace(/[*_=~`]/g,"");
+function ckFirstPara(body){const p=str(body).replace(/^---[\s\S]*?---/,"").split(/\n\s*\n/).map(x=>x.trim()).find(x=>x&&!/^#/.test(x)&&!/^>/.test(x)&&!/^\|/.test(x));return p||""}
+function ckPrevText(n){const S=ckSessions().filter(s=>!/planned/i.test(s.status)),last=S.slice(-n);if(!last.length)return "";
+ let md="";const met=new Map(),places=new Map(),threads=new Map();
+ last.forEach(s=>{const sum=ckSection(s.body,/^(summary|recap|previously|tl;?dr)/i)||ckSection(s.body,/what happened/i)||ckFirstPara(s.body);
+  md+=`**${s.title}**${s.fm.date?` (${s.fm.date})`:""}\n\n${sum.split("\n").filter(l=>l.trim()&&!/^\s*>/.test(l)).slice(0,10).join("\n")||"_No summary written._"}\n\n`;
+  [...ckOut(s)].map(ckE).filter(Boolean).forEach(o=>{if(o.type==="char")met.set(o.id,o);if(o.type==="place")places.set(o.id,o);if(o.type==="thread")threads.set(o.id,o)})});
+ CK.entries.filter(e=>e.type==="thread"&&/open|active/i.test(e.status)).sort((a,b)=>b.upd-a.upd).slice(0,6).forEach(t=>threads.set(t.id,t));
+ const lst=m=>[...m.values()].map(o=>`[[${o.title}]]`).join(", ");
+ if(met.size)md+=`**Who turned up:** ${lst(met)}\n\n`;if(places.size)md+=`**Where:** ${lst(places)}\n\n`;
+ const open=[...threads.values()].filter(t=>!/resolved|abandoned/i.test(t.status));if(open.length)md+=`**Still open:**\n${open.map(t=>`- [[${t.title}]]${ckFirstPara(t.body)?`: ${ckFirstPara(t.body).split("\n")[0].slice(0,160)}`:""}`).join("\n")}\n`;
+ return md.trim()}
+function ckRenderSess(){const t=ckPrevText(+$("ckPrevN").value);$("ckPrev").innerHTML=t?ckMd(t):`<p class="hint">Write a session entry (New session) with a Summary section, and the recap builds itself from the latest ones.</p>`;
+ $("ckPrevAi").hidden=!CKSAMPLE||!t;
+ const S=ckSessions().reverse();$("ckSessList").innerHTML=S.length?S.map(s=>`<button type="button" class="ckLi" data-ckid="${s.id}"><b>${esc(s.title)}</b><span>${esc([s.fm.date,s.status].filter(Boolean).join(" · "))}</span><span class="ckSum">${esc(ckPlain(ckFirstPara(ckSection(s.body,/^(summary|recap)/i)||s.body)).slice(0,180))}</span></button>`).join(""):`<p class="hint">No sessions yet.</p>`}
+// ---- events
+$("ckTabs").addEventListener("click",e=>{const b=e.target.closest("[data-ckt]");if(!b)return;ckTab=b.dataset.ckt;ckRender()});
+$("ckQ").addEventListener("input",e=>{ckQ=e.target.value;ckRenderList()});
+$("ckTypes").addEventListener("click",e=>{const b=e.target.closest("[data-ckty]");if(!b)return;ckType=b.dataset.ckty;ckRenderList()});
+$("ckNew").addEventListener("click",()=>ckNewEntry(ckTab==="sessions"?"session":ckType||"lore"));
+$("ckNewSess").addEventListener("click",()=>ckNewEntry("session"));
+$("ckPrevN").addEventListener("change",ckRenderSess);
+$("ckPrevCopy").addEventListener("click",async()=>{const t=($("ckPrevNarr").hidden?ckPrevText(+$("ckPrevN").value).replace(/\[\[([^\]|]*)(?:\|([^\]]*))?\]\]/g,(m,a,b)=>b||a):$("ckPrevNarr").innerText);try{await navigator.clipboard.writeText(t);$("ckMsg").textContent="Copied the recap."}catch(x){$("ckMsg").textContent="Couldn't copy here; select the text instead."}});
+$("ckGapDone").addEventListener("change",ckRenderGaps);
+$("chronView").addEventListener("click",e=>{const v=e.target.closest("[data-ckvault]");if(v){cur=v.dataset.ckvault;scur=null;C=null;G.label="";G.dice="";G.res=null;G.after=null;showView("npc-vault",true);return}
+ const nw=e.target.closest("[data-cknew]");if(nw){e.preventDefault();const t=nw.dataset.cknew;const ty=ckTypeOf({},t)==="lore"&&npcs.some(n=>(n.name||"").toLowerCase()===t.toLowerCase())?"char":"lore";const ne=ckNewEntry(ty,t);if(ty==="char"){const n=npcs.find(n=>(n.name||"").toLowerCase()===t.toLowerCase());if(n){ne.npc=n.id;ckSave(ne)}}return}
+ const l=e.target.closest("[data-ckid]");if(l){e.preventDefault();ckOpen(l.dataset.ckid,false);return}
+ const tg=e.target.closest("[data-cktag]");if(tg){ckQ=tg.dataset.cktag;$("ckQ").value=ckQ;ckType="";ckRenderList();return}
+ const gp=e.target.closest("[data-ckgap]");if(gp){const k=gp.dataset.ckgap;CK.done=gp.checked?[...new Set([...CK.done,k])]:CK.done.filter(x=>x!==k);ckSave();ckMetaDirty=true;ckFlush();ckRender();return}
+ if(e.target.id==="ckEditB"){ckEdit=true;ckRenderMain();return}
+ if(e.target.id==="ckDone"){const en=ckE(ckCur);if(en&&ckOrig&&ckOrig.id===en.id&&ckOrig.t!==en.title&&!en.aliases.includes(ckOrig.t)&&CK.entries.some(o=>ckLinksIn(o.body+JSON.stringify(o.fm)).some(l=>ckKey(l)===ckKey(ckOrig.t)))){en.aliases.push(ckOrig.t);ckSave(en);$("ckMsg").textContent=`Kept "${ckOrig.t}" as another name, so links to it still work.`}ckOrig=null;ckEdit=false;ckRender();return}
+ if(e.target.id==="ckMkNpc"){const en=ckE(ckCur);const n=normNpc({name:en.title,kind:"mortal",role:en.tags.join(", "),notes:`Chronicle entry: ${en.title}`});npcs.push(n);en.npc=n.id;ckSave(en);render();ckRenderMain();$("ckMsg").textContent=`Made a Vault sheet for ${en.title}.`}});
+$("chronView").addEventListener("input",e=>{const en=ckE(ckCur);if(!en||!ckEdit)return;const id=e.target.id;
+ if(id==="ckTitle")en.title=e.target.value.trim()||"Untitled";else if(id==="ckSt")en.status=e.target.value;else if(id==="ckTags")en.tags=e.target.value.split(",").map(x=>x.trim().replace(/^#/,"")).filter(Boolean);
+ else if(id==="ckAl")en.aliases=e.target.value.split(",").map(x=>x.trim()).filter(Boolean);else if(id==="ckBody")en.body=e.target.value;else if(e.target.dataset.ckf)en.fm[e.target.dataset.ckf]=e.target.value;else return;
+ ckSave(en);if(id==="ckTitle")ckRenderList()});
+$("chronView").addEventListener("change",e=>{const en=ckE(ckCur);if(!en||!ckEdit)return;if(e.target.id==="ckTy"){en.type=e.target.value;if(!en.status||!CKT[en.type].st.includes(en.status))en.status=CKT[en.type].st[0];ckSave(en);ckRender()}if(e.target.id==="ckNpcSel"){en.npc=e.target.value;ckSave(en);ckRenderMain()}});
+// ---- files: JSON save/load, Markdown import
+$("ckExport").addEventListener("click",async()=>{const ok=await download("chronicle.json",JSON.stringify({chronicle:1,entries:CK.entries,done:CK.done},null,1));if(ok)$("ckMsg").textContent=`Saved ${pl(CK.entries.length,"entry","entries")} to chronicle.json.`});
+$("ckImportB").addEventListener("click",()=>$("ckImportF").click());
+async function ckReadFiles(files){const md=[],js=[];for(const f of files){const p=f.webkitRelativePath||f.name;if(/(^|\/)\.(obsidian|trash|git)\//.test(p))continue;
+  if(/\.md$/i.test(p))md.push(ckFromMd(await f.text(),p));else if(/\.json$/i.test(p)){try{const o=JSON.parse(await f.text());if(Array.isArray(o.entries)){js.push(...o.entries.map(ckNorm).filter(Boolean));if(Array.isArray(o.done))CK.done=[...new Set([...CK.done,...o.done])]}}catch(x){}}}
+ const a=md.length?ckMerge(md,"md"):{add:0,up:0},b=js.length?ckMerge(js,"json"):{add:0,up:0};
+ const msg=md.length||js.length?`Imported ${pl(md.length+js.length,"file")}: ${a.add+b.add} new, ${a.up+b.up} updated.`:"No Markdown or chronicle files there.";$("ckMsg").textContent=msg;$("ckImpMsg").textContent=msg;ckRender()}
+$("ckImportF").addEventListener("change",async e=>{const f=[...e.target.files];e.target.value="";if(f.length)await ckReadFiles(f)});
+$("ckImpFiles").addEventListener("click",()=>$("ckImpFilesF").click());$("ckImpDir").addEventListener("click",()=>$("ckImpDirF").click());
+["ckImpFilesF","ckImpDirF"].forEach(id=>$(id).addEventListener("change",async e=>{const f=[...e.target.files];e.target.value="";if(f.length)await ckReadFiles(f)}));
+async function ckWalkDrop(items){const out=[];const walk=(en,path)=>new Promise(res=>{if(en.isFile)en.file(f=>{try{Object.defineProperty(f,"webkitRelativePath",{value:path+f.name})}catch(x){}out.push(f);res()},()=>res());
+  else if(en.isDirectory){const r=en.createReader(),all=[];const rd=()=>r.readEntries(async es=>{if(!es.length){for(const c of all)await walk(c,path+en.name+"/");res()}else{all.push(...es);rd()}},()=>res());rd()}else res()});
+ for(const it of items){const en=it.webkitGetAsEntry&&it.webkitGetAsEntry();if(en)await walk(en,"")}return out}
+$("ckDrop").addEventListener("dragover",e=>{e.preventDefault();$("ckDrop").classList.add("over")});$("ckDrop").addEventListener("dragleave",()=>$("ckDrop").classList.remove("over"));
+$("ckDrop").addEventListener("drop",async e=>{e.preventDefault();$("ckDrop").classList.remove("over");const items=[...(e.dataTransfer.items||[])];const f=items.length&&items[0].webkitGetAsEntry?await ckWalkDrop(items):[...e.dataTransfer.files];if(f.length)await ckReadFiles(f)});
+// ---- app storage (Claude): one document per entry under data/users/<id>/ck/e
+let CKCOL=null,ckReady=false,ckWriting=false,ckMetaDirty=false;const ckDirty=new Set(),ckGone=new Set();
+async function ckFlush(){if(!CKCOL||!ckReady||ckWriting)return;ckWriting=true;
+ try{while(ckDirty.size||ckGone.size||ckMetaDirty){if(ckMetaDirty){ckMetaDirty=false;await CKCOL.doc("_meta").set({_ckmeta:true,done:CK.done.slice(-2000)});continue}
+   if(ckDirty.size){const id=[...ckDirty][0];ckDirty.delete(id);const e=ckE(id);if(e){const b={...e,body:e.body.slice(0,180000)};await CKCOL.doc(id).set(b)}}
+   else{const id=[...ckGone][0];ckGone.delete(id);await CKCOL.doc(id).delete()}}
+  ckSync("Saved in the app","good")}
+ catch(e){if(e&&(e.code==="revoked"||e.code==="not_granted")){CKCOL=null;ckSync("App storage is off","warn")}else{ckSync("Not saved yet, trying again","bad");setTimeout(ckFlush,4000)}}finally{ckWriting=false}}
+function ckSync(t,k){const c=$("ckSync");c.textContent=t;c.className="chip "+(k||"")}
+(async()=>{const cl=window.claude;if(!cl||!cl.use)return;
+ cl.use("sample").then(s=>{CKSAMPLE=s||null;$("ckAiTab").hidden=!s;if(VIEW==="chronicle")ckRender()}).catch(()=>{});
+ let db=null,u=null;try{[db,u]=await Promise.all([cl.use("db"),cl.use("user")])}catch(e){}const id=u?await u.id():null;if(!db||!id){ckSync("Saved in this browser only","warn");return}
+ try{CKCOL=db.collection("data/users/"+id+"/ck/e")}catch(e){return}ckSync("Connecting…","");
+ const t=setTimeout(()=>{if(!ckReady)ckSync("Can't reach app storage yet","warn")},10000);
+ CKCOL.onSnapshot(snap=>{if(snap.metadata.fromCache&&!ckReady)return;clearTimeout(t);const list=[];let meta=null;
+   (ckReady?snap.docChanges().filter(c=>c.type!=="removed").map(c=>c.doc):snap.docs).forEach(d=>{const o=d.data();if(!o)return;if(o._ckmeta){meta=o;return}if(o._ck)list.push(ckNorm({...o,id:d.id}))});
+   if(ckReady)snap.docChanges().filter(c=>c.type==="removed").forEach(c=>{if(!ckDirty.has(c.doc.id)){CK.entries=CK.entries.filter(e=>e.id!==c.doc.id)}});
+   if(meta&&Array.isArray(meta.done))CK.done=[...new Set([...CK.done,...meta.done])];
+   let ch=false;list.forEach(r=>{const l=ckE(r.id);if(!l){CK.entries.push(r);ch=true}else if(r.upd>l.upd){Object.assign(l,r);ch=true}});
+   if(!ckReady){ckReady=true;CK.entries.forEach(e=>{if(!list.some(r=>r.id===e.id))ckDirty.add(e.id)});ckMetaDirty=CK.done.length>0;ckFlush();if(!ckDirty.size)ckSync("Saved in the app","good")}
+   if(ch){try{localStorage.setItem(CKKEY,JSON.stringify({entries:CK.entries,done:CK.done,cur:ckCur}))}catch(x){}ckIndex();ckHome();if(VIEW==="chronicle"&&!ckEdit)ckRender()}},
+  ()=>{clearTimeout(t);CKCOL=null;ckSync("App storage is off","warn")})})();
+// ---- OneDrive folder (installed desktop app): one Markdown file per entry, sorted into type folders
+const CKFKEY=KEY+"-ckfolder";let CKDIR=null,ckFw=false,ckFscanning=false,ckFlast=0,ckFT=null;
+let ckFname={},ckFmt={};const ckFdirty=new Set(),ckFgone=new Map();
+const ckSafe=s=>str(s).replace(/[\\/:*?"<>|#^\[\]]/g," ").replace(/\s+/g," ").trim().slice(0,90)||"Untitled";
+const ckRel=e=>CKT[e.type].dir+SEP+ckSafe(e.title)+(CK.entries.some(o=>o!==e&&o.type===e.type&&ckSafe(o.title).toLowerCase()===ckSafe(e.title).toLowerCase()&&o.created<e.created)?` (${e.id.slice(0,4)})`:"")+".md";
+const ckP=r=>CKDIR+SEP+r;
+function ckFgoneAdd(id){if(ckFname[id]){ckFgone.set(id,ckFname[id]);delete ckFname[id];delete ckFmt[ckFname[id]]}}
+function ckFst(t,k){$("ckFstatus").textContent=t;const c=$("ckFchip");if(CKDIR){c.hidden=false;c.textContent=k==="good"?"Saved to the folder":k==="bad"?"Folder problem":"Folder";c.className="chip "+(k||"")}else c.hidden=true}
+async function ckFflush(){if(!CKDIR||ckFw||!FS)return;ckFw=true;
+ try{for(const id of [...ckFdirty]){ckFdirty.delete(id);const e=ckE(id);if(!e)continue;const r=ckRel(e);await FS.mkdir(CKDIR+SEP+CKT[e.type].dir,{recursive:true});
+   await FS.writeFile(ckP(r),ckToMd(e),"utf8");try{ckFmt[r]=(await FS.stat(ckP(r))).mtimeMs}catch(x){ckFmt[r]=Date.now()}
+   if(ckFname[id]&&ckFname[id]!==r){try{await SH.trashItem(ckP(ckFname[id]))}catch(x){}delete ckFmt[ckFname[id]]}ckFname[id]=r}
+  for(const [id,r] of [...ckFgone]){ckFgone.delete(id);try{await SH.trashItem(ckP(r))}catch(x){}delete ckFmt[r]}
+  ckFst(`Using ${CKDIR}.`,"good")}
+ catch(e){ckFst(`Couldn't write to the folder (${errCode(e)}).`,"bad")}finally{ckFw=false;if(ckFdirty.size||ckFgone.size){clearTimeout(ckFT);ckFT=setTimeout(ckFflush,2000)}}}
+async function ckFscan(){if(!CKDIR||!FS||ckFscanning||ckFw)return;ckFscanning=true;ckFlast=Date.now();
+ try{await FS.mkdir(CKDIR,{recursive:true});const files=[];
+  const walk=async(rel,d)=>{if(d>4)return;for(const en of await FS.readdir(rel?ckP(rel):CKDIR)){if(en.name.startsWith("."))continue;const r=rel?rel+SEP+en.name:en.name;if(en.isDirectory)await walk(r,d+1);else if(en.isFile&&/\.md$/i.test(en.name))files.push(r)}};
+  await walk("",0);let add=0,up=0;const seenIds=new Set();
+  for(const r of files){let mt=0;try{mt=(await FS.stat(ckP(r))).mtimeMs}catch(x){continue}
+   if(ckFmt[r]&&mt<=ckFmt[r]){const id=Object.keys(ckFname).find(k=>ckFname[k]===r);if(id)seenIds.add(id);continue}
+   let txt;try{txt=await FS.readFile(ckP(r),"utf8")}catch(x){continue}
+   const f=ckFromMd(txt,r.split(SEP).join("/"));f.upd=Math.max(f.upd,mt);let l=ckE(f.id)||(f._fresh?CK.entries.find(e=>e.type===f.type&&e.title.toLowerCase()===f.title.toLowerCase()):null);delete f._fresh;
+   ckFmt[r]=mt;
+   if(!l){CK.entries.push(f);ckFname[f.id]=r;seenIds.add(f.id);ckDirty.add(f.id);add++;continue}
+   seenIds.add(l.id);if(!ckFname[l.id])ckFname[l.id]=r;
+   if(f.upd>l.upd+1500){const keep=l.id;Object.assign(l,f,{id:keep,npc:f.npc||l.npc});ckDirty.add(keep);up++}}
+  // entries with no file yet get one
+  CK.entries.forEach(e=>{if(!ckFname[e.id]||!files.includes(ckFname[e.id]))ckFdirty.add(e.id)});
+  ckFst(`Using ${CKDIR}. ${pl(files.length,"file")} read${add||up?`: ${add} new, ${up} changed in the files`:""}.`,"good");
+  try{localStorage.setItem(CKKEY,JSON.stringify({entries:CK.entries,done:CK.done,cur:ckCur}))}catch(x){}ckIndex();ckHome();if(add||up){ckFlush();if(VIEW==="chronicle"&&!ckEdit)ckRender()}ckFflush()}
+ catch(e){ckFst(errCode(e)==="ENOENT"?"That folder can't be found. Check the path.":errCode(e)==="EPERM"?"The app needs your OK to use files. Press Use this folder and choose Allow.":`Couldn't use the folder (${errCode(e)}).`,"bad")}finally{ckFscanning=false}}
+async function ckUse(p){p=str(p).trim().replace(/[\\/]+$/,"");if(!p){ckFst("Type or pick a folder first.");return}CKDIR=p;ckFname={};ckFmt={};ckFdirty.clear();ckFgone.clear();try{localStorage.setItem(CKFKEY,p)}catch(x){}ckFst("Connecting…");await ckFscan()}
+function ckRenderStore(){const ok=!!FS;$("ckFolderUi").hidden=!ok;$("ckFolderHint").textContent=ok?"Keep every entry as its own Markdown file in a folder, sorted into Characters, Places, Factions and so on, with frontmatter and [[links]], so it opens in Obsidian too. Put the folder in OneDrive and it backs up and syncs. Changes made in the files are picked up when you come back to the app (the newest copy wins). The app's own storage stays on as well.":
+ window.claude?"Install Storyteller Tools as a desktop app (Install as app on the NPC Vault page) to keep the chronicle as Markdown files in a OneDrive folder too. Until then it's saved in the app's storage.":"On this website the chronicle is saved in this browser. Use Save to a file to back it up (put the file in OneDrive), and Load a file on another device. The desktop app version can keep it as Markdown files in a OneDrive folder.";
+ if(ok&&!$("ckFpath").value){let s=null;try{s=localStorage.getItem(CKFKEY)}catch(x){}$("ckFpath").value=s||(DIR?DIR.replace(/[\\/][^\\/]+$/,"")+SEP+"Chronicle":"")}}
+$("ckFuse").addEventListener("click",()=>ckUse($("ckFpath").value));
+$("ckFscan").addEventListener("click",()=>ckFscan());
+$("ckFstop").addEventListener("click",()=>{CKDIR=null;try{localStorage.removeItem(CKFKEY)}catch(x){}ckFst("Not using a folder now. The files are still there.")});
+$("ckFopen").addEventListener("click",()=>{if(CKDIR&&SH)SH.openPath(CKDIR).catch(()=>{})});
+$("ckFfind").addEventListener("click",async()=>{try{const home=await DESK.os.homedir();const c=[];for(const e of await FS.readdir(home))if(e.isDirectory&&/^OneDrive/i.test(e.name))c.push(home+SEP+e.name);
+  const cs=home+SEP+"Library"+SEP+"CloudStorage";if(await FS.exists(cs))for(const e of await FS.readdir(cs))if(e.isDirectory&&/^OneDrive/i.test(e.name))c.push(cs+SEP+e.name);
+  $("ckFsugg").innerHTML=c.length?c.map(x=>`<button type="button" data-ckfp="${esc(x+SEP+"Chronicle")}">${esc(x+SEP+"Chronicle")}</button>`).join(""):"";ckFst(c.length?"Pick one, then press Use this folder.":"No OneDrive folder found. Type the path instead.")}catch(e){ckFst(`Couldn't look (${errCode(e)}).`,"bad")}});
+$("ckFsugg").addEventListener("click",e=>{const b=e.target.closest("[data-ckfp]");if(b)$("ckFpath").value=b.dataset.ckfp});
+window.addEventListener("focus",()=>{if(CKDIR&&Date.now()-ckFlast>5000)ckFscan()});
+// connect the saved folder once the desktop file API is ready (setupFolder sets FS)
+(function ckWaitFs(n){if(FS){let s=null;try{s=localStorage.getItem(CKFKEY)}catch(x){}if(s&&DESK&&DESK.permissions){DESK.permissions.state("full-access").then(st=>{if(st==="granted")ckUse(s);else{$("ckFpath").value=s;ckFst("Press Use this folder to reconnect.")}}).catch(()=>{})}return}if(n<40)setTimeout(()=>ckWaitFs(n+1),500)})(0);
+// ---- Claude features (only where sample is available)
+let ckGuideTxt=null;
+async function ckGuide(){if(ckGuideTxt)return ckGuideTxt;try{const r=await fetch("storyteller-guide.html");const h=await r.text();const d=new DOMParser().parseFromString(h,"text/html");
+  const secs=[];d.querySelectorAll("h2,h3").forEach(hd=>{let t="",n=hd.nextElementSibling;while(n&&!/^H[23]$/.test(n.tagName)&&t.length<4000){t+=" "+n.textContent;n=n.nextElementSibling}secs.push({h:hd.textContent.trim(),t:t.replace(/\s+/g," ").trim()})});ckGuideTxt=secs}catch(e){ckGuideTxt=[]}return ckGuideTxt}
+function ckNpcSum(n){const a=n.attr||{};const ab=(n.abil||[]).filter(x=>x.v>0).map(x=>`${x.n} ${x.v}`).join(", ");
+ return [`${n.name} (${KIND[n.kind]}${n.role?", "+n.role:""})`,n.full?`Attributes: Str ${a.Strength} Dex ${a.Dexterity} Sta ${a.Stamina}, Cha ${a.Charisma} Man ${a.Manipulation} App ${a.Appearance}, Per ${a.Perception} Int ${a.Intelligence} Wits ${a.Wits}`:"",ab?`Abilities: ${ab}`:"",`Willpower ${n.wp}; health levels ${n.health.length}`,
+  iniBase(n)!=null?`Initiative ${iniBase(n)} + 1d10`:"",n.full||n.spi?soakLine(n):"",n.attacks.length?`Attacks: ${n.attacks.map(x=>`${x.n} ${x.v} dice, diff ${x.d||6}, damage ${x.dmg}${x.t}`).join("; ")}`:"",
+  n.pools.length?`Pools: ${n.pools.map(p=>`${p.n} ${p.v}`).join("; ")}`:"",n.magick?`Arete ${n.m.arete}; Spheres ${Object.entries(n.m.sp).map(([k,v])=>k+" "+v).join(", ")}; Effects: ${n.spells.map(s=>s.name).join(", ")}`:"",
+  n.spi?`Spirit: Willpower ${n.spi.wil}, Rage ${n.spi.rage}, Gnosis ${n.spi.gno}, Essence ${n.spi.ess}; Charms ${n.spi.charms.map(c=>c.n).join(", ")}`:"",n.powers?`Powers: ${n.powers.slice(0,1200)}`:"",n.gear?`Gear: ${n.gear.slice(0,600)}`:""].filter(Boolean).join("\n")}
+const CKTOOLS=()=>[
+ {name:"search_chronicle",description:"Searches the storyteller's chronicle entries (characters, places, factions, threads, sessions, items, lore). Returns matching titles with type, status and a short snippet.",inputSchema:{type:"object",properties:{query:{type:"string"}},required:["query"]},
+  execute:({query})=>{const w=str(query).toLowerCase().split(/\s+/).filter(x=>x.length>2);const sc=e=>w.reduce((s,x)=>s+(e.title.toLowerCase().includes(x)?5:0)+(e.tags.join(" ").toLowerCase().includes(x)?2:0)+(e.body.toLowerCase().split(x).length-1),0);
+   return CK.entries.map(e=>({e,s:sc(e)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,10).map(({e})=>({title:e.title,type:CKT[e.type].one,status:e.status,tags:e.tags,snippet:ckFirstPara(e.body).slice(0,240)}))}},
+ {name:"read_entry",description:"Returns the full Markdown notes of one chronicle entry by title, with its links and backlinks.",inputSchema:{type:"object",properties:{title:{type:"string"}},required:["title"]},
+  execute:({title})=>{const id=CKIDX.get(ckKey(title));const e=id&&ckE(id);if(!e)throw new Error("No entry called "+title);return {title:e.title,type:CKT[e.type].one,status:e.status,tags:e.tags,fields:e.fm,notes:e.body.slice(0,14000),links_to:[...ckOut(e)].map(i=>ckE(i).title),linked_from:ckBack(e).map(o=>o.title)}}},
+ {name:"npc_stats",description:"Returns an NPC's stat block from the NPC Vault by name (named characters and generic templates): attributes, abilities, Willpower, initiative, soak, attacks, magick, powers.",inputSchema:{type:"object",properties:{name:{type:"string"}},required:["name"]},
+  execute:({name})=>{const q=str(name).toLowerCase();const n=npcs.find(n=>(n.name||"").toLowerCase()===q)||npcs.find(n=>(n.name||"").toLowerCase().includes(q));if(!n)throw new Error("No NPC called "+name);return ckNpcSum(n)}},
+ {name:"list_npcs",description:"Lists NPC Vault characters: name, kind, role, group, and whether it is a generic template.",execute:()=>npcs.map(n=>`${n.name} | ${KIND[n.kind]} | ${n.role} | ${n.group}${n.generic?" | generic":""}`).join("\n").slice(0,30000)},
+ {name:"search_guide",description:"Searches the Storyteller Guide (the table's house rules for dice, combat, damage, Willpower, hazards, vampires, werewolves, spirits, fomori, experience). Returns the best-matching sections' text.",inputSchema:{type:"object",properties:{query:{type:"string"}},required:["query"]},
+  execute:async({query})=>{const S=await ckGuide();const w=str(query).toLowerCase().split(/\s+/).filter(x=>x.length>2);return S.map(s=>({s,v:w.reduce((a,x)=>a+(s.h.toLowerCase().includes(x)?6:0)+Math.min(8,s.t.toLowerCase().split(x).length-1),0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,4).map(({s})=>({section:s.h,text:s.t.slice(0,2500)}))}},
+ {name:"list_gaps",description:"Lists the chronicle's unanswered gaps and open questions with where each comes from.",execute:()=>ckGaps().filter(g=>!CK.done.includes(g.key)).slice(0,80).map(g=>`${g.from}: ${g.t}`).join("\n")}];
+const CKBRIEF=`You help the storyteller of a Mage: The Ascension 20th Anniversary chronicle set in Perth, Western Australia. Use the tools to look things up in their chronicle notes, NPC Vault and Storyteller Guide before answering; don't invent facts about the chronicle, and say when the notes don't say. Use the guide's house rules, not generic rules, when rules come up. Write for the storyteller in plain, friendly Markdown. Refer to chronicle entries as [[Title]].`;
+let ckAbort=null;
+async function ckAsk(prompt,out,opts){if(!CKSAMPLE)return null;if(ckAbort)ckAbort.abort();ckAbort=new AbortController();const sig=ckAbort.signal;out.hidden=false;out.innerHTML='<p class="hint">Thinking…</p>';$("ckAskStop").hidden=false;
+ try{const r=await CKSAMPLE(prompt,{tools:CKTOOLS(),signal:sig,cache:false,modelTier:(opts&&opts.tier)||"default",onText:({text})=>{out.innerHTML=ckMd(text)}});out.innerHTML=ckMd(r.text);return r.text}
+ catch(e){if(e&&e.code==="not_granted"){out.innerHTML='<p class="hint">Claude features are turned off for this app.</p>';CKSAMPLE=null;$("ckAiTab").hidden=true}else if(e&&e.code==="aborted"||sig.aborted){out.insertAdjacentHTML("beforeend",'<p class="hint">Stopped.</p>')}else out.innerHTML=`<p class="hint">${e&&e.code==="rate_limited"?"Claude is busy; try again in a minute.":"Couldn't get an answer: "+esc(e&&(e.message||e.code)||"unknown error")}</p>`;return null}
+ finally{$("ckAskStop").hidden=true}}
+$("ckAskGo").addEventListener("click",()=>{const q=$("ckAskQ").value.trim();if(q)ckAsk(`${CKBRIEF}\n\nThe storyteller asks: ${q}`,$("ckAskOut"))});
+$("ckAskQ").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))$("ckAskGo").click()});
+$("ckAskStop").addEventListener("click",()=>{if(ckAbort)ckAbort.abort()});
+let ckScene="";
+$("ckSceneGo").addEventListener("click",async()=>{const q=$("ckSceneQ").value.trim();if(!q)return;$("ckSceneSave").hidden=true;
+ const t=await ckAsk(`${CKBRIEF}\n\nDraft a ready-to-run scene for this idea: ${q}\n\nLook up every character, place and faction involved in the chronicle (search_chronicle, read_entry) and the NPC Vault (npc_stats; use list_npcs to find generic templates for extras). Look up the rules the scene will likely need with search_guide.\n\nFormat:\n## Setup (what the players see, read-aloud in 3-4 sentences)\n## What's really going on\n## Cast (each NPC: one line of play notes, then their key numbers from the Vault: dice pools for attacks, soak, Willpower, Initiative, notable powers or Effects)\n## Rules to have ready (short, from the guide)\n## Complications (3)\n## How it could end\nKeep it tight: one screen.`,$("ckSceneOut"),{tier:"complex"});
+ if(t){ckScene=t;$("ckSceneSave").hidden=false}});
+$("ckSceneSave").addEventListener("click",()=>{const q=$("ckSceneQ").value.trim();const e=ckNorm({type:"thread",title:"Scene: "+q.slice(0,60),status:"Open",tags:["scene prep"],body:ckScene});CK.entries.push(e);ckDirty.add(e.id);ckFdirty.add(e.id);ckSave();$("ckMsg").textContent="Saved the scene as a thread.";$("ckSceneSave").hidden=true});
+$("ckIdeaGo").addEventListener("click",async()=>{if(!CKSAMPLE)return;const out=$("ckIdeaOut");out.innerHTML='<p class="hint">Thinking…</p>';
+ const gaps=ckGaps().filter(g=>!CK.done.includes(g.key)).slice(0,40).map(g=>`- ${g.from}: ${g.t}`).join("\n");
+ const fac=CK.entries.filter(e=>e.type==="faction").slice(0,12).map(e=>`- ${e.title}: ${(ckSection(e.body,/goal|want|agenda|aims|motivation/i)||ckFirstPara(e.body)).slice(0,500)}`).join("\n");
+ const thr=CK.entries.filter(e=>e.type==="thread"&&/open|active/i.test(e.status)).slice(0,15).map(e=>`- ${e.title}: ${ckFirstPara(e.body).slice(0,240)}`).join("\n");
+ const foc=$("ckIdeaF").value.trim();
+ try{const r=await CKSAMPLE.json(`${CKBRIEF}\n\nGive the storyteller 4 fresh story hooks for the next sessions${foc?`, focused on: ${foc}`:""}. Build them from the unanswered gaps, the factions' goals and the open threads below; each hook should answer or complicate at least one gap. Return JSON: an array of 4 objects {"title": short name, "pitch": 2-3 sentences, "uses": [titles of the entries or gaps it draws on]}.\n\nUnanswered gaps:\n${gaps||"(none)"}\n\nFactions and their goals:\n${fac||"(none recorded)"}\n\nOpen threads:\n${thr||"(none)"}`,{modelTier:"default",cache:false});
+  const L=Array.isArray(r)?r:Array.isArray(r&&r.ideas)?r.ideas:[];ckIdeas=L;
+  out.innerHTML=L.length?L.map((x,i)=>`<div class="ckIdea"><b>${esc(x.title)}</b><p>${esc(x.pitch)}</p>${Array.isArray(x.uses)&&x.uses.length?`<p class="hint">Draws on: ${esc(x.uses.join(", "))}</p>`:""}<button type="button" data-ckidea="${i}">Save as a thread</button></div>`).join(""):'<p class="hint">No ideas came back. Try again.</p>'}
+ catch(e){out.innerHTML=`<p class="hint">${e&&e.code==="rate_limited"?"Claude is busy; try again in a minute.":"Couldn't get ideas: "+esc(e&&(e.message||e.code)||"unknown error")}</p>`}});
+let ckIdeas=[];
+$("ckIdeaOut").addEventListener("click",e=>{const b=e.target.closest("[data-ckidea]");if(!b)return;const x=ckIdeas[+b.dataset.ckidea];if(!x)return;
+ const en=ckNorm({type:"thread",title:str(x.title),status:"Open",tags:["idea"],body:`${str(x.pitch)}\n\n${Array.isArray(x.uses)&&x.uses.length?"Draws on: "+x.uses.map(u=>CKIDX.get(ckKey(u))?`[[${u}]]`:u).join(", "):""}`});CK.entries.push(en);ckDirty.add(en.id);ckFdirty.add(en.id);ckSave();b.textContent="Saved";b.disabled=true});
+$("ckPrevAi").addEventListener("click",()=>ckAsk(`${CKBRIEF}\n\nTurn this session recap into a "Previously on…" the storyteller can read aloud at the start of the next session: second person plural ("you"), vivid but under 200 words, ending on the open threads. Don't add events that aren't in the notes; read the session entries with read_entry if you need more detail.\n\n${ckPrevText(+$("ckPrevN").value)}`,$("ckPrevNarr")));
+ckIndex();ckHome();if(VIEW==="chronicle")ckRender();
+
 // generic NPC library: only on the website build, where npcs/index.json sits beside the page
 let LIB=[];
 function libRender(){const have=new Set(npcs.map(n=>n.id));
